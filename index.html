@@ -76,6 +76,7 @@
         </div>
         <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkSub" checked onchange="toggleExtras()" class="accent-emerald-500"> Subs</label>
         <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkMotm" checked onchange="toggleExtras()" class="accent-amber-500"> MOTM</label>
+        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkPotm" checked onchange="toggleExtras()" class="accent-cyan-400"> POTM</label>
       </div>
     </div>
   </div>
@@ -101,9 +102,8 @@
       </div>
     </div>
 
-    <!-- Wide Rich-Green Football Pitch (Matching Reference Image Colors & Ratio) -->
+    <!-- Wide Rich-Green Football Pitch (Unchanged) -->
     <div id="pitchBox" style="background-color:#1f6e39;" class="relative w-full overflow-hidden py-1.5 px-0.5 select-none">
-      <!-- Grass Stripes -->
       <div class="absolute inset-0 flex flex-col pointer-events-none">
         <div style="background-color:#1c6634;" class="flex-1 w-full"></div>
         <div style="background-color:#267c41;" class="flex-1 w-full"></div>
@@ -117,54 +117,52 @@
         <div style="background-color:#267c41;" class="flex-1 w-full"></div>
       </div>
 
-      <!-- Clean Court Lines -->
       <svg viewBox="0 0 420 390" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
         <g fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.6">
-          <!-- Outer Touchline -->
           <rect x="8" y="8" width="404" height="374" />
-          <!-- Halfway Line & Center Circle -->
           <line x1="8" y1="195" x2="412" y2="195" />
           <circle cx="210" cy="195" r="36" />
           <circle cx="210" cy="195" r="2.6" fill="rgba(255,255,255,0.85)" />
-
-          <!-- Top Penalty Area & 6-Yard Box -->
           <rect x="96" y="8" width="228" height="64" />
           <rect x="154" y="8" width="112" height="26" />
-
-          <!-- Bottom Penalty Area & 6-Yard Box -->
           <rect x="96" y="318" width="228" height="64" />
           <rect x="154" y="356" width="112" height="26" />
         </g>
       </svg>
 
-      <!-- Teams (Compact Vertical Spacing for Wide Aspect Ratio) -->
       <div id="topTeamRows" class="relative z-10 space-y-1 mb-2"></div>
       <div id="botTeamRows" class="relative z-10 space-y-1 mt-2"></div>
     </div>
 
-    <!-- Substitutes (Up to 2 per side, removable columns) -->
+    <!-- Substitutes (Up to 3 per side, removable without leaving empty space) -->
     <div id="subSection" style="background-color:#111827;" class="mt-2 border border-slate-800 rounded-xl p-2.5">
       <div class="grid grid-cols-2 gap-2">
         <div>
           <p class="text-[10px] font-extrabold text-red-400 uppercase mb-1.5">RED SUBSTITUTES</p>
-          <div id="redSubs" class="flex items-center gap-3"></div>
+          <div id="redSubs" class="flex flex-wrap items-center gap-2.5"></div>
         </div>
         <div>
           <p class="text-[10px] font-extrabold text-blue-400 uppercase mb-1.5">BLUE SUBSTITUTES</p>
-          <div id="blueSubs" class="flex items-center gap-3"></div>
+          <div id="blueSubs" class="flex flex-wrap items-center gap-2.5"></div>
         </div>
       </div>
     </div>
 
-    <!-- Man of the Match (Single Player Permanently) -->
-    <div id="motmSection" style="background:linear-gradient(90deg,#78350f,#b45309,#d97706);" class="mt-2 rounded-xl p-2.5 shadow-lg border border-amber-400/50">
+    <!-- Man of the Match (Single Player Only) -->
+    <div id="motmSection" style="background:linear-gradient(90deg,#78350f,#b45309,#d97706);" class="mt-2 rounded-xl p-2 shadow-lg border border-amber-400/50">
       <div onclick="openModal('motm', 0)" class="flex items-center gap-3 cursor-pointer bg-black/20 rounded-lg px-3 py-1.5">
-        <div id="motmImg0" class="w-12 h-12 rounded-full bg-slate-900 border-2 border-amber-200 overflow-hidden flex items-center justify-center font-bold text-sm shrink-0"></div>
+        <div id="motmImg0" class="w-11 h-11 rounded-full bg-slate-900 border-2 border-amber-200 overflow-hidden flex items-center justify-center font-bold text-sm shrink-0"></div>
         <div class="min-w-0">
           <p class="text-[10px] font-extrabold text-amber-200 uppercase tracking-wider">★ MAN OF THE MATCH</p>
-          <p id="motmName0" class="font-sports text-xl font-bold text-white leading-tight">Faseeh</p>
+          <p id="motmName0" class="font-sports text-lg font-bold text-white leading-tight">Faseeh</p>
         </div>
       </div>
+    </div>
+
+    <!-- Player of the Month (Compact 3-Column Row) -->
+    <div id="potmSection" style="background-color:#111827;" class="mt-1.5 rounded-lg px-2 py-1.5 border border-slate-800 shadow">
+      <p class="text-[9px] font-extrabold text-emerald-400 uppercase tracking-wider text-center mb-1">🏆 PLAYER OF THE MONTH</p>
+      <div id="potmGrid" class="grid grid-cols-3 gap-1.5"></div>
     </div>
   </div>
 
@@ -231,14 +229,21 @@
       ],
       subRed: [
         { name: 'Ashkar', img: '', star: false },
-        { name: 'Ikram', img: '', star: true }
+        { name: 'Ikram', img: '', star: true },
+        { name: 'Sub 3', img: '', star: false }
       ],
       subBlue: [
         { name: 'Nidal', img: '', star: false },
-        { name: 'Sub 2', img: '', star: false }
+        { name: 'Sub 2', img: '', star: false },
+        { name: 'Sub 3', img: '', star: false }
       ],
       motm: [
         { name: 'Faseeh', img: '', star: true }
+      ],
+      potm: [
+        { name: 'Player 1', img: '', star: false },
+        { name: 'Player 2', img: '', star: false },
+        { name: 'Player 3', img: '', star: false }
       ]
     };
 
@@ -271,9 +276,9 @@
       const list = data[group];
       let html = list.map((p, i) => `
         <div onclick="openModal('${group}', ${i})" style="text-align:center;cursor:pointer;position:relative;">
-          <div style="position:relative;width:38px;height:38px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:2px solid ${accentHex};">
+          <div style="position:relative;width:36px;height:36px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:2px solid ${accentHex};">
             <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;">
-              ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:34px;font-size:10px;font-weight:700;color:#fff;">${initials(p.name)}</span>`}
+              ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:32px;font-size:10px;font-weight:700;color:#fff;">${initials(p.name)}</span>`}
             </div>
             ${p.star ? `<div style="position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:8px;font-weight:900;text-align:center;line-height:13px;">★</div>` : ''}
           </div>
@@ -281,16 +286,16 @@
         </div>
       `).join('');
 
-      if (list.length < 2) {
+      if (list.length < 3) {
         html += `
-          <button data-html2canvas-ignore="true" onclick="addSub('${group}')" class="w-9 h-9 rounded-full border border-dashed border-slate-600 text-slate-400 text-xs font-bold flex items-center justify-center hover:border-emerald-400 hover:text-emerald-400" title="Add Sub">+</button>
+          <button data-html2canvas-ignore="true" onclick="addSub('${group}')" class="add-sub-btn w-8 h-8 rounded-full border border-dashed border-slate-600 text-slate-400 text-xs font-bold flex items-center justify-center hover:border-emerald-400 hover:text-emerald-400" title="Add Sub">+</button>
         `;
       }
       document.getElementById(containerId).innerHTML = html;
     }
 
     function addSub(group) {
-      if (data[group].length >= 2) return;
+      if (data[group].length >= 3) return;
       data[group].push({ name: 'Sub ' + (data[group].length + 1), img: '', star: false });
       render();
     }
@@ -333,6 +338,15 @@
       document.getElementById('motmImg0').innerHTML = m.img
         ? `<img src="${m.img}" style="width:100%;height:100%;object-fit:cover;">`
         : initials(m.name);
+
+      document.getElementById('potmGrid').innerHTML = data.potm.map((p, i) => `
+        <div onclick="openModal('potm', ${i})" style="background-color:#1e293b;" class="flex items-center gap-1.5 rounded px-1.5 py-1 border border-slate-700 cursor-pointer min-w-0">
+          <div style="width:22px;height:22px;border-radius:9999px;background-color:#0f172a;border:1.5px solid #10b981;overflow:hidden;flex-shrink:0;text-align:center;">
+            ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:19px;font-size:8px;font-weight:800;color:#6ee7b7;">${initials(p.name)}</span>`}
+          </div>
+          <span class="potm-name text-[10px] font-bold text-white truncate">${p.name}</span>
+        </div>
+      `).join('');
     }
 
     function openModal(group, idx) {
@@ -340,7 +354,7 @@
       const p = data[group][idx];
       document.getElementById('mName').value = p.name;
       document.getElementById('mStar').checked = p.star;
-      document.getElementById('starRow').style.display = group === 'motm' ? 'none' : 'flex';
+      document.getElementById('starRow').style.display = (group === 'motm' || group === 'potm') ? 'none' : 'flex';
       document.getElementById('removeSubBtn').style.display = (group === 'subRed' || group === 'subBlue') ? 'block' : 'none';
       updateModalPreview();
       document.getElementById('editModal').classList.remove('hidden');
@@ -358,85 +372,3 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => { cur.tempImg = ev.target.result; updateModalPreview(); };
-      reader.readAsDataURL(file);
-    }
-
-    function clearPhoto() {
-      cur.tempImg = '';
-      updateModalPreview();
-    }
-
-    function saveModal() {
-      const p = data[cur.group][cur.idx];
-      p.name = document.getElementById('mName').value || 'Player';
-      p.star = document.getElementById('mStar').checked;
-      p.img = cur.tempImg;
-      closeModal();
-      render();
-    }
-
-    function closeModal() {
-      document.getElementById('editModal').classList.add('hidden');
-      document.getElementById('editModal').classList.remove('flex');
-    }
-
-    function syncText() {
-      document.getElementById('outTitle').textContent = '⚽ ' + document.getElementById('inTitle').value;
-      document.getElementById('outSub').textContent = document.getElementById('inSub').value;
-      document.getElementById('outTeamA').textContent = document.getElementById('inTeamA').value;
-      document.getElementById('outTeamB').textContent = document.getElementById('inTeamB').value;
-      document.getElementById('outScoreA').textContent = document.getElementById('inScoreA').value;
-      document.getElementById('outScoreB').textContent = document.getElementById('inScoreB').value;
-    }
-
-    function setFormat(n) {
-      fmt = n;
-      document.getElementById('btn6').className = n === 6 ? 'px-2.5 py-1 rounded bg-emerald-600 text-white font-bold' : 'px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold';
-      document.getElementById('btn7').className = n === 7 ? 'px-2.5 py-1 rounded bg-emerald-600 text-white font-bold' : 'px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold';
-      render();
-    }
-
-    function toggleExtras() {
-      document.getElementById('subSection').style.display = document.getElementById('chkSub').checked ? 'block' : 'none';
-      document.getElementById('motmSection').style.display = document.getElementById('chkMotm').checked ? 'block' : 'none';
-    }
-
-    function toggleForm() {
-      const f = document.getElementById('controlForm');
-      f.style.display = f.style.display === 'none' ? 'block' : 'none';
-    }
-
-    async function downloadPoster() {
-      const btn = document.getElementById('dlBtn');
-      btn.textContent = 'Saving...';
-      try {
-        const canvas = await html2canvas(document.getElementById('posterArea'), {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: '#0b111e',
-          onclone: (clonedDoc) => {
-            clonedDoc.querySelectorAll('.name-pill-text').forEach(el => {
-              el.style.position = 'relative';
-              el.style.top = '-2.5px';
-            });
-          }
-        });
-        const url = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'DIEGO_MATCHDAY.png';
-        a.click();
-        document.getElementById('finalImg').src = url;
-        document.getElementById('saveModal').classList.remove('hidden');
-        document.getElementById('saveModal').classList.add('flex');
-      } catch (err) {
-        alert('Error: ' + err.message);
-      }
-      btn.textContent = '⬇ HD Poster';
-    }
-
-    render();
-  </script>
-</body>
-</html>
