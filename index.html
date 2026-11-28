@@ -16,6 +16,26 @@
     .font-sports {
       font-family: 'Oswald', sans-serif;
     }
+    .name-pill {
+      display: table;
+      width: 86px;
+      height: 21px;
+      margin: 4px auto 0 auto;
+      background-color: #111827;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+    .name-pill-text {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      padding: 0 4px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center pb-12">
@@ -81,29 +101,55 @@
       </div>
     </div>
 
-    <!-- Green Football Pitch -->
-    <div id="pitchBox" style="background-color:#1b6935;" class="relative w-full rounded-xl border-2 border-white/70 overflow-hidden py-3.5 px-2 select-none">
-      <!-- Pitch Stripes -->
+    <!-- Vibrant Football Pitch (Image 1 Style) -->
+    <div id="pitchBox" style="background-color:#4c9624;" class="relative w-full rounded-xl overflow-hidden py-4 px-2 select-none shadow-inner">
+      <!-- Grass Stripes -->
       <div class="absolute inset-0 flex flex-col pointer-events-none">
-        <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
-        <div style="background-color:#16592c;" class="flex-1 w-full"></div>
-        <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
-        <div style="background-color:#16592c;" class="flex-1 w-full"></div>
-        <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
-        <div style="background-color:#16592c;" class="flex-1 w-full"></div>
-        <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
-        <div style="background-color:#16592c;" class="flex-1 w-full"></div>
+        <div style="background-color:#488f21;" class="flex-1 w-full"></div>
+        <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
+        <div style="background-color:#488f21;" class="flex-1 w-full"></div>
+        <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
+        <div style="background-color:#488f21;" class="flex-1 w-full"></div>
+        <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
+        <div style="background-color:#488f21;" class="flex-1 w-full"></div>
+        <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
+        <div style="background-color:#488f21;" class="flex-1 w-full"></div>
+        <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
       </div>
 
-      <!-- Pitch Lines -->
-      <div class="absolute inset-x-0 top-1/2 border-t-2 border-white/50 pointer-events-none"></div>
-      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border-2 border-white/50 pointer-events-none"></div>
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-12 border-b-2 border-x-2 border-white/50 pointer-events-none"></div>
-      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-36 h-12 border-t-2 border-x-2 border-white/50 pointer-events-none"></div>
+      <!-- Full Crisp Pitch Markings SVG -->
+      <svg viewBox="0 0 360 480" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+        <g fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.2">
+          <!-- Outer Touchline -->
+          <rect x="10" y="10" width="340" height="460" />
+          <!-- Halfway Line & Center Circle -->
+          <line x1="10" y1="240" x2="350" y2="240" />
+          <circle cx="180" cy="240" r="42" />
+          <circle cx="180" cy="240" r="3" fill="rgba(255,255,255,0.9)" />
+
+          <!-- Top Penalty Area, 6-Yard Box, Penalty Spot & Arc -->
+          <rect x="85" y="10" width="190" height="72" />
+          <rect x="135" y="10" width="90" height="28" />
+          <circle cx="180" cy="58" r="2.8" fill="rgba(255,255,255,0.9)" />
+          <path d="M 145 82 A 40 35 0 0 0 215 82" />
+
+          <!-- Bottom Penalty Area, 6-Yard Box, Penalty Spot & Arc -->
+          <rect x="85" y="398" width="190" height="72" />
+          <rect x="135" y="442" width="90" height="28" />
+          <circle cx="180" cy="422" r="2.8" fill="rgba(255,255,255,0.9)" />
+          <path d="M 145 398 A 40 35 0 0 1 215 398" />
+
+          <!-- 4 Corner Arcs -->
+          <path d="M 10 20 A 10 10 0 0 0 20 10" />
+          <path d="M 340 10 A 10 10 0 0 0 350 20" />
+          <path d="M 10 460 A 10 10 0 0 1 20 470" />
+          <path d="M 340 470 A 10 10 0 0 1 350 460" />
+        </g>
+      </svg>
 
       <!-- Teams -->
-      <div id="topTeamRows" class="relative z-10 space-y-3 mb-5"></div>
-      <div id="botTeamRows" class="relative z-10 space-y-3 mt-5"></div>
+      <div id="topTeamRows" class="relative z-10 space-y-3.5 mb-6"></div>
+      <div id="botTeamRows" class="relative z-10 space-y-3.5 mt-6"></div>
     </div>
 
     <!-- Substitutes -->
@@ -222,22 +268,22 @@
       return n.trim().split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'PL';
     }
 
-    function playerCard(p, group, idx, ringColor, badgeHex) {
+    function playerCard(p, group, idx, accentHex) {
       const avatar = p.img
         ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;display:block;">`
-        : `<span style="display:block;width:100%;text-align:center;line-height:44px;font-size:12px;font-weight:800;color:#ffffff;">${initials(p.name)}</span>`;
+        : `<span style="display:block;width:100%;text-align:center;line-height:42px;font-size:12px;font-weight:800;color:#ffffff;">${initials(p.name)}</span>`;
       const star = p.star
-        ? `<div style="position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:10px;font-weight:900;text-align:center;line-height:16px;">★</div>`
+        ? `<div style="position:absolute;top:-3px;right:-3px;width:16px;height:16px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:10px;font-weight:900;text-align:center;line-height:16px;box-shadow:0 1px 3px rgba(0,0,0,0.5);">★</div>`
         : '';
       return `
-        <div onclick="openModal('${group}', ${idx})" style="width:84px;text-align:center;cursor:pointer;">
-          <div style="position:relative;width:48px;height:48px;margin:0 auto;border-radius:9999px;background-color:#0f172a;" class="border-[2.5px] ${ringColor} shadow-md">
-            <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;">${avatar}</div>
-            <div style="position:absolute;top:-6px;left:-8px;padding:1px 5px;border-radius:4px;background-color:${badgeHex};color:#ffffff;font-size:8px;font-weight:800;line-height:1.2;text-transform:uppercase;">${p.pos}</div>
+        <div onclick="openModal('${group}', ${idx})" style="width:90px;text-align:center;cursor:pointer;">
+          <div style="position:relative;width:48px;height:48px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:2.5px solid ${accentHex};box-shadow:0 3px 6px rgba(0,0,0,0.45);">
+            <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;border:1.5px solid #ffffff;">${avatar}</div>
+            <div style="position:absolute;top:-5px;left:-8px;padding:1px 5px;border-radius:3px;background-color:${accentHex};color:#ffffff;font-size:8px;font-weight:800;line-height:1.2;text-transform:uppercase;box-shadow:0 1px 2px rgba(0,0,0,0.4);">${p.pos}</div>
             ${star}
           </div>
-          <div style="margin-top:4px;text-align:center;">
-            <span class="player-name-box" style="display:inline-block;background-color:#090d16;color:#ffffff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;line-height:1.1;white-space:nowrap;">${p.name}</span>
+          <div class="name-pill" style="border-bottom:2.5px solid ${accentHex};">
+            <span class="name-pill-text">${p.name}</span>
           </div>
         </div>`;
     }
@@ -247,16 +293,16 @@
       const botRows = fmt === 6 ? [[0, 1], [2, 3, 4], [5]] : [[0, 1], [6], [2, 3, 4], [5]];
 
       document.getElementById('topTeamRows').innerHTML = topRows.map(r =>
-        `<div class="flex justify-around items-center">${r.map(i => playerCard(data.top[i], 'top', i, 'border-red-500', '#dc2626')).join('')}</div>`
+        `<div class="flex justify-around items-center">${r.map(i => playerCard(data.top[i], 'top', i, '#ef4444')).join('')}</div>`
       ).join('');
 
       document.getElementById('botTeamRows').innerHTML = botRows.map(r =>
-        `<div class="flex justify-around items-center">${r.map(i => playerCard(data.bot[i], 'bot', i, 'border-blue-500', '#2563eb')).join('')}</div>`
+        `<div class="flex justify-around items-center">${r.map(i => playerCard(data.bot[i], 'bot', i, '#3b82f6')).join('')}</div>`
       ).join('');
 
       document.getElementById('redSubs').innerHTML = data.subRed.map((p, i) =>
         `<div onclick="openModal('subRed', ${i})" style="text-align:center;cursor:pointer;">
-          <div style="width:36px;height:36px;margin:0 auto;border-radius:9999px;background-color:#1e293b;overflow:hidden;" class="border-2 border-red-500">
+          <div style="width:36px;height:36px;margin:0 auto;border-radius:9999px;background-color:#1e293b;overflow:hidden;border:2px solid #ef4444;">
             ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:32px;font-size:10px;font-weight:700;color:#fff;">${initials(p.name)}</span>`}
           </div>
           <span style="display:block;font-size:9px;font-weight:700;color:#e2e8f0;margin-top:2px;">${p.name}</span>
@@ -265,7 +311,7 @@
 
       document.getElementById('blueSubs').innerHTML = data.subBlue.map((p, i) =>
         `<div onclick="openModal('subBlue', ${i})" style="text-align:center;cursor:pointer;">
-          <div style="width:36px;height:36px;margin:0 auto;border-radius:9999px;background-color:#1e293b;overflow:hidden;" class="border-2 border-blue-500">
+          <div style="width:36px;height:36px;margin:0 auto;border-radius:9999px;background-color:#1e293b;overflow:hidden;border:2px solid #3b82f6;">
             ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:32px;font-size:10px;font-weight:700;color:#fff;">${initials(p.name)}</span>`}
           </div>
           <span style="display:block;font-size:9px;font-weight:700;color:#e2e8f0;margin-top:2px;">${p.name}</span>
@@ -362,9 +408,9 @@
           useCORS: true,
           backgroundColor: '#0c1220',
           onclone: (clonedDoc) => {
-            clonedDoc.querySelectorAll('.player-name-box').forEach(el => {
-              el.style.paddingTop = '1px';
-              el.style.paddingBottom = '6px';
+            clonedDoc.querySelectorAll('.name-pill-text').forEach(el => {
+              el.style.position = 'relative';
+              el.style.top = '-2.5px';
             });
           }
         });
