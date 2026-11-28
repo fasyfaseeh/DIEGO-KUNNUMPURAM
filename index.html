@@ -18,12 +18,12 @@
     }
     .name-pill {
       display: table;
-      width: 92px;
+      width: 90px;
       height: 19px;
       margin: 3px auto 0 auto;
       background-color: #111827;
       border-radius: 3px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.65);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.6);
     }
     .name-pill-text {
       display: table-cell;
@@ -76,13 +76,13 @@
         </div>
         <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkSub" checked onchange="toggleExtras()" class="accent-emerald-500"> Subs</label>
         <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkMotm" checked onchange="toggleExtras()" class="accent-amber-500"> MOTM</label>
-        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkPotm" checked onchange="toggleExtras()" class="accent-cyan-400"> POTM</label>
+        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkPotm" checked onchange="toggleExtras()" class="accent-emerald-400"> POTM</label>
       </div>
     </div>
   </div>
 
   <!-- POSTER AREA -->
-  <div id="posterArea" style="background-color:#0b111e;" class="w-full max-w-[460px] mt-3 p-2 shadow-2xl border border-slate-800">
+  <div id="posterArea" style="background-color:#0c1220;" class="w-full max-w-[440px] mt-3 p-2 shadow-2xl border border-slate-800">
     <!-- Header -->
     <div style="text-align:center;" class="mb-2 pt-0.5">
       <h1 id="outTitle" class="font-sports text-2xl font-bold tracking-wide text-white uppercase">⚽ DIEGO KUNNUMPURAM</h1>
@@ -91,51 +91,54 @@
 
     <!-- Scoreboard -->
     <div class="grid grid-cols-3 items-center gap-2 mb-2 px-1">
-      <div style="background:linear-gradient(90deg,#1d4ed8,#1e3a8a);" class="rounded-lg py-1.5 px-3 text-left shadow">
+      <div style="background-color:#1d4ed8;" class="rounded-lg py-1.5 px-3 text-left shadow">
         <span id="outTeamA" class="font-sports text-lg font-bold text-white tracking-wider">BLUE</span>
       </div>
       <div class="text-center font-sports text-3xl font-bold text-white tracking-widest">
         <span id="outScoreA">0</span> : <span id="outScoreB">2</span>
       </div>
-      <div style="background:linear-gradient(90deg,#7f1d1d,#dc2626);" class="rounded-lg py-1.5 px-3 text-right shadow">
+      <div style="background-color:#b91c1c;" class="rounded-lg py-1.5 px-3 text-right shadow">
         <span id="outTeamB" class="font-sports text-lg font-bold text-white tracking-wider">RED</span>
       </div>
     </div>
 
-    <!-- Wide Rich-Green Football Pitch (Unchanged) -->
-    <div id="pitchBox" style="background-color:#1f6e39;" class="relative w-full overflow-hidden py-1.5 px-0.5 select-none">
+    <!-- Wide Football Pitch (Exact previous vibrant green & size) -->
+    <div id="pitchBox" style="background-color:#4c9624;" class="relative w-full overflow-hidden py-2 px-1 select-none">
+      <!-- Grass Stripes -->
       <div class="absolute inset-0 flex flex-col pointer-events-none">
-        <div style="background-color:#1c6634;" class="flex-1 w-full"></div>
-        <div style="background-color:#267c41;" class="flex-1 w-full"></div>
-        <div style="background-color:#1c6634;" class="flex-1 w-full"></div>
-        <div style="background-color:#267c41;" class="flex-1 w-full"></div>
-        <div style="background-color:#1c6634;" class="flex-1 w-full"></div>
-        <div style="background-color:#267c41;" class="flex-1 w-full"></div>
-        <div style="background-color:#1c6634;" class="flex-1 w-full"></div>
-        <div style="background-color:#267c41;" class="flex-1 w-full"></div>
-        <div style="background-color:#1c6634;" class="flex-1 w-full"></div>
-        <div style="background-color:#267c41;" class="flex-1 w-full"></div>
+        <div style="background-color:#488f21;" class="flex-1 w-full"></div>
+        <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
+        <div style="background-color:#488f21;" class="flex-1 w-full"></div>
+        <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
+        <div style="background-color:#488f21;" class="flex-1 w-full"></div>
+        <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
+        <div style="background-color:#488f21;" class="flex-1 w-full"></div>
+        <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
+        <div style="background-color:#488f21;" class="flex-1 w-full"></div>
+        <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
       </div>
 
-      <svg viewBox="0 0 420 390" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
-        <g fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.6">
-          <rect x="8" y="8" width="404" height="374" />
-          <line x1="8" y1="195" x2="412" y2="195" />
-          <circle cx="210" cy="195" r="36" />
-          <circle cx="210" cy="195" r="2.6" fill="rgba(255,255,255,0.85)" />
-          <rect x="96" y="8" width="228" height="64" />
-          <rect x="154" y="8" width="112" height="26" />
-          <rect x="96" y="318" width="228" height="64" />
-          <rect x="154" y="356" width="112" height="26" />
+      <!-- Clean Court Lines -->
+      <svg viewBox="0 0 400 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+        <g fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.8">
+          <rect x="8" y="8" width="384" height="404" />
+          <line x1="8" y1="210" x2="392" y2="210" />
+          <circle cx="200" cy="210" r="38" />
+          <circle cx="200" cy="210" r="2.8" fill="rgba(255,255,255,0.85)" />
+          <rect x="92" y="8" width="216" height="68" />
+          <rect x="148" y="8" width="104" height="28" />
+          <rect x="92" y="344" width="216" height="68" />
+          <rect x="148" y="384" width="104" height="28" />
         </g>
       </svg>
 
-      <div id="topTeamRows" class="relative z-10 space-y-1 mb-2"></div>
-      <div id="botTeamRows" class="relative z-10 space-y-1 mt-2"></div>
+      <!-- Teams -->
+      <div id="topTeamRows" class="relative z-10 space-y-1.5 mb-2.5"></div>
+      <div id="botTeamRows" class="relative z-10 space-y-1.5 mt-2.5"></div>
     </div>
 
-    <!-- Substitutes (Up to 3 per side, removable without leaving empty space) -->
-    <div id="subSection" style="background-color:#111827;" class="mt-2 border border-slate-800 rounded-xl p-2.5">
+    <!-- Substitutes (3 per side, cleanly removable without empty space) -->
+    <div id="subSection" style="background-color:#0f172a;" class="mt-2 border border-slate-800 rounded-xl p-2.5">
       <div class="grid grid-cols-2 gap-2">
         <div>
           <p class="text-[10px] font-extrabold text-red-400 uppercase mb-1.5">RED SUBSTITUTES</p>
@@ -148,7 +151,7 @@
       </div>
     </div>
 
-    <!-- Man of the Match (Single Player Only) -->
+    <!-- Man of the Match (Single Player - Unchanged) -->
     <div id="motmSection" style="background:linear-gradient(90deg,#78350f,#b45309,#d97706);" class="mt-2 rounded-xl p-2 shadow-lg border border-amber-400/50">
       <div onclick="openModal('motm', 0)" class="flex items-center gap-3 cursor-pointer bg-black/20 rounded-lg px-3 py-1.5">
         <div id="motmImg0" class="w-11 h-11 rounded-full bg-slate-900 border-2 border-amber-200 overflow-hidden flex items-center justify-center font-bold text-sm shrink-0"></div>
@@ -159,10 +162,10 @@
       </div>
     </div>
 
-    <!-- Player of the Month (Compact 3-Column Row) -->
-    <div id="potmSection" style="background-color:#111827;" class="mt-1.5 rounded-lg px-2 py-1.5 border border-slate-800 shadow">
-      <p class="text-[9px] font-extrabold text-emerald-400 uppercase tracking-wider text-center mb-1">🏆 PLAYER OF THE MONTH</p>
-      <div id="potmGrid" class="grid grid-cols-3 gap-1.5"></div>
+    <!-- Player of the Month (3 Equal Columns at Bottom) -->
+    <div id="potmSection" style="background-color:#0f172a;" class="mt-2 rounded-xl p-2 border border-slate-800 shadow">
+      <p class="text-[9.5px] font-extrabold text-emerald-400 uppercase tracking-wider text-center mb-1.5">🏆 PLAYER OF THE MONTH</p>
+      <div id="potmGrid" class="grid grid-cols-3 gap-2"></div>
     </div>
   </div>
 
@@ -256,13 +259,13 @@
     function playerCard(p, group, idx, accentHex) {
       const avatar = p.img
         ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;display:block;">`
-        : `<span style="display:block;width:100%;text-align:center;line-height:38px;font-size:11.5px;font-weight:800;color:#ffffff;">${initials(p.name)}</span>`;
+        : `<span style="display:block;width:100%;text-align:center;line-height:40px;font-size:12px;font-weight:800;color:#ffffff;">${initials(p.name)}</span>`;
       const star = p.star
         ? `<div style="position:absolute;top:-3px;right:-3px;width:15px;height:15px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:9px;font-weight:900;text-align:center;line-height:15px;box-shadow:0 1px 3px rgba(0,0,0,0.5);">★</div>`
         : '';
       return `
-        <div onclick="openModal('${group}', ${idx})" style="width:98px;text-align:center;cursor:pointer;">
-          <div style="position:relative;width:44px;height:44px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:2px solid ${accentHex};box-shadow:0 3px 6px rgba(0,0,0,0.45);">
+        <div onclick="openModal('${group}', ${idx})" style="width:94px;text-align:center;cursor:pointer;">
+          <div style="position:relative;width:46px;height:46px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:2.5px solid ${accentHex};box-shadow:0 3px 6px rgba(0,0,0,0.45);">
             <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;border:1.5px solid #ffffff;">${avatar}</div>
             ${star}
           </div>
@@ -340,11 +343,11 @@
         : initials(m.name);
 
       document.getElementById('potmGrid').innerHTML = data.potm.map((p, i) => `
-        <div onclick="openModal('potm', ${i})" style="background-color:#1e293b;" class="flex items-center gap-1.5 rounded px-1.5 py-1 border border-slate-700 cursor-pointer min-w-0">
-          <div style="width:22px;height:22px;border-radius:9999px;background-color:#0f172a;border:1.5px solid #10b981;overflow:hidden;flex-shrink:0;text-align:center;">
-            ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:19px;font-size:8px;font-weight:800;color:#6ee7b7;">${initials(p.name)}</span>`}
+        <div onclick="openModal('potm', ${i})" style="background-color:#1e293b;text-align:center;" class="rounded-lg py-1.5 px-1 border border-slate-700 cursor-pointer">
+          <div style="width:32px;height:32px;margin:0 auto;border-radius:9999px;background-color:#0f172a;border:1.5px solid #10b981;overflow:hidden;">
+            ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:29px;font-size:9.5px;font-weight:800;color:#6ee7b7;">${initials(p.name)}</span>`}
           </div>
-          <span class="potm-name text-[10px] font-bold text-white truncate">${p.name}</span>
+          <span class="potm-name block text-[10px] font-bold text-white mt-1 truncate">${p.name}</span>
         </div>
       `).join('');
     }
@@ -372,3 +375,87 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
+      reader.onload = ev => { cur.tempImg = ev.target.result; updateModalPreview(); };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPhoto() {
+      cur.tempImg = '';
+      updateModalPreview();
+    }
+
+    function saveModal() {
+      const p = data[cur.group][cur.idx];
+      p.name = document.getElementById('mName').value || 'Player';
+      p.star = document.getElementById('mStar').checked;
+      p.img = cur.tempImg;
+      closeModal();
+      render();
+    }
+
+    function closeModal() {
+      document.getElementById('editModal').classList.add('hidden');
+      document.getElementById('editModal').classList.remove('flex');
+    }
+
+    function syncText() {
+      document.getElementById('outTitle').textContent = '⚽ ' + document.getElementById('inTitle').value;
+      document.getElementById('outSub').textContent = document.getElementById('inSub').value;
+      document.getElementById('outTeamA').textContent = document.getElementById('inTeamA').value;
+      document.getElementById('outTeamB').textContent = document.getElementById('inTeamB').value;
+      document.getElementById('outScoreA').textContent = document.getElementById('inScoreA').value;
+      document.getElementById('outScoreB').textContent = document.getElementById('inScoreB').value;
+    }
+
+    function setFormat(n) {
+      fmt = n;
+      document.getElementById('btn6').className = n === 6 ? 'px-2.5 py-1 rounded bg-emerald-600 text-white font-bold' : 'px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold';
+      document.getElementById('btn7').className = n === 7 ? 'px-2.5 py-1 rounded bg-emerald-600 text-white font-bold' : 'px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold';
+      render();
+    }
+
+    function toggleExtras() {
+      document.getElementById('subSection').style.display = document.getElementById('chkSub').checked ? 'block' : 'none';
+      document.getElementById('motmSection').style.display = document.getElementById('chkMotm').checked ? 'block' : 'none';
+      document.getElementById('potmSection').style.display = document.getElementById('chkPotm').checked ? 'block' : 'none';
+    }
+
+    function toggleForm() {
+      const f = document.getElementById('controlForm');
+      f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function downloadPoster() {
+      const btn = document.getElementById('dlBtn');
+      btn.textContent = 'Saving...';
+      try {
+        const canvas = await html2canvas(document.getElementById('posterArea'), {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#0c1220',
+          onclone: (clonedDoc) => {
+            clonedDoc.querySelectorAll('.add-sub-btn').forEach(el => el.remove());
+            clonedDoc.querySelectorAll('.name-pill-text').forEach(el => {
+              el.style.position = 'relative';
+              el.style.top = '-2.5px';
+            });
+          }
+        });
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'DIEGO_MATCHDAY.png';
+        a.click();
+        document.getElementById('finalImg').src = url;
+        document.getElementById('saveModal').classList.remove('hidden');
+        document.getElementById('saveModal').classList.add('flex');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+      btn.textContent = '⬇ HD Poster';
+    }
+
+    render();
+  </script>
+</body>
+</html>
