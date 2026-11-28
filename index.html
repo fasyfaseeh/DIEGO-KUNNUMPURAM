@@ -18,11 +18,11 @@
     }
     .name-pill {
       display: table;
-      width: 88px;
-      height: 20px;
+      width: 90px;
+      height: 19px;
       margin: 3px auto 0 auto;
       background-color: #111827;
-      border-radius: 4px;
+      border-radius: 3px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.6);
     }
     .name-pill-text {
@@ -80,16 +80,16 @@
     </div>
   </div>
 
-  <!-- POSTER AREA (Reduced side padding for wider pitch look) -->
+  <!-- POSTER AREA -->
   <div id="posterArea" style="background-color:#0c1220;" class="w-full max-w-[440px] mt-3 p-2 shadow-2xl border border-slate-800">
     <!-- Header -->
-    <div style="text-align:center;" class="mb-2 pt-1">
+    <div style="text-align:center;" class="mb-2 pt-0.5">
       <h1 id="outTitle" class="font-sports text-2xl font-bold tracking-wide text-white uppercase">⚽ DIEGO KUNNUMPURAM</h1>
       <p id="outSub" class="text-[11px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">SATURDAY, 28 NOVEMBER 2026 • 6:20 AM</p>
     </div>
 
     <!-- Scoreboard -->
-    <div class="grid grid-cols-3 items-center gap-2 mb-2.5 px-1">
+    <div class="grid grid-cols-3 items-center gap-2 mb-2 px-1">
       <div style="background-color:#1d4ed8;" class="rounded-lg py-1.5 px-3 text-left shadow">
         <span id="outTeamA" class="font-sports text-lg font-bold text-white tracking-wider">BLUE</span>
       </div>
@@ -101,8 +101,8 @@
       </div>
     </div>
 
-    <!-- Wide Vibrant Football Pitch -->
-    <div id="pitchBox" style="background-color:#4c9624;" class="relative w-full rounded-lg overflow-hidden py-2.5 px-1 select-none shadow-inner">
+    <!-- Wide Football Pitch matching reference court lines & proportions -->
+    <div id="pitchBox" style="background-color:#4c9624;" class="relative w-full overflow-hidden py-2 px-1 select-none">
       <!-- Grass Stripes -->
       <div class="absolute inset-0 flex flex-col pointer-events-none">
         <div style="background-color:#488f21;" class="flex-1 w-full"></div>
@@ -117,39 +117,29 @@
         <div style="background-color:#57a62b;" class="flex-1 w-full"></div>
       </div>
 
-      <!-- Wide Pitch Markings SVG -->
-      <svg viewBox="0 0 380 440" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
-        <g fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2">
-          <!-- Outer Touchline close to edges -->
-          <rect x="4" y="4" width="372" height="432" />
+      <!-- Clean Court Lines matching reference image -->
+      <svg viewBox="0 0 400 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+        <g fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.8">
+          <!-- Outer Touchline -->
+          <rect x="8" y="8" width="384" height="404" />
           <!-- Halfway Line & Center Circle -->
-          <line x1="4" y1="220" x2="376" y2="220" />
-          <circle cx="190" cy="220" r="40" />
-          <circle cx="190" cy="220" r="3" fill="rgba(255,255,255,0.9)" />
+          <line x1="8" y1="210" x2="392" y2="210" />
+          <circle cx="200" cy="210" r="38" />
+          <circle cx="200" cy="210" r="2.8" fill="rgba(255,255,255,0.85)" />
 
-          <!-- Top Penalty Area, 6-Yard Box, Penalty Spot & Arc -->
-          <rect x="85" y="4" width="210" height="68" />
-          <rect x="140" y="4" width="100" height="26" />
-          <circle cx="190" cy="50" r="2.8" fill="rgba(255,255,255,0.9)" />
-          <path d="M 152 72 A 42 32 0 0 0 228 72" />
+          <!-- Top Penalty Area & 6-Yard Box -->
+          <rect x="92" y="8" width="216" height="68" />
+          <rect x="148" y="8" width="104" height="28" />
 
-          <!-- Bottom Penalty Area, 6-Yard Box, Penalty Spot & Arc -->
-          <rect x="85" y="368" width="210" height="68" />
-          <rect x="140" y="410" width="100" height="26" />
-          <circle cx="190" cy="390" r="2.8" fill="rgba(255,255,255,0.9)" />
-          <path d="M 152 368 A 42 32 0 0 1 228 368" />
-
-          <!-- 4 Corner Arcs -->
-          <path d="M 4 14 A 10 10 0 0 0 14 4" />
-          <path d="M 366 4 A 10 10 0 0 0 376 14" />
-          <path d="M 4 426 A 10 10 0 0 1 14 436" />
-          <path d="M 366 436 A 10 10 0 0 1 376 426" />
+          <!-- Bottom Penalty Area & 6-Yard Box -->
+          <rect x="92" y="344" width="216" height="68" />
+          <rect x="148" y="384" width="104" height="28" />
         </g>
       </svg>
 
-      <!-- Teams (Compact vertical spacing for wider pitch proportions) -->
-      <div id="topTeamRows" class="relative z-10 space-y-2 mb-3.5"></div>
-      <div id="botTeamRows" class="relative z-10 space-y-2 mt-3.5"></div>
+      <!-- Teams (Compact height so pitch looks wide) -->
+      <div id="topTeamRows" class="relative z-10 space-y-1.5 mb-2.5"></div>
+      <div id="botTeamRows" class="relative z-10 space-y-1.5 mt-2.5"></div>
     </div>
 
     <!-- Substitutes -->
@@ -265,13 +255,13 @@
     function playerCard(p, group, idx, accentHex) {
       const avatar = p.img
         ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;display:block;">`
-        : `<span style="display:block;width:100%;text-align:center;line-height:42px;font-size:12px;font-weight:800;color:#ffffff;">${initials(p.name)}</span>`;
+        : `<span style="display:block;width:100%;text-align:center;line-height:40px;font-size:12px;font-weight:800;color:#ffffff;">${initials(p.name)}</span>`;
       const star = p.star
-        ? `<div style="position:absolute;top:-3px;right:-3px;width:16px;height:16px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:10px;font-weight:900;text-align:center;line-height:16px;box-shadow:0 1px 3px rgba(0,0,0,0.5);">★</div>`
+        ? `<div style="position:absolute;top:-3px;right:-3px;width:15px;height:15px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:9px;font-weight:900;text-align:center;line-height:15px;box-shadow:0 1px 3px rgba(0,0,0,0.5);">★</div>`
         : '';
       return `
         <div onclick="openModal('${group}', ${idx})" style="width:94px;text-align:center;cursor:pointer;">
-          <div style="position:relative;width:48px;height:48px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:2.5px solid ${accentHex};box-shadow:0 3px 6px rgba(0,0,0,0.45);">
+          <div style="position:relative;width:46px;height:46px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:2.5px solid ${accentHex};box-shadow:0 3px 6px rgba(0,0,0,0.45);">
             <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;border:1.5px solid #ffffff;">${avatar}</div>
             ${star}
           </div>
@@ -293,7 +283,6 @@
         `<div class="flex justify-between items-center px-1">${r.map(i => playerCard(data.bot[i], 'bot', i, '#3b82f6')).join('')}</div>`
       ).join('');
 
-      // Center single-player rows (like GK)
       document.querySelectorAll('#topTeamRows > div, #botTeamRows > div').forEach(row => {
         if (row.children.length === 1) {
           row.classList.remove('justify-between');
