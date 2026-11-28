@@ -14,7 +14,6 @@
 </head>
 <body class="min-h-screen flex flex-col items-center pb-10">
 
-  <!-- Top Controls -->
   <div class="w-full max-w-md bg-slate-900 border-b border-slate-800 p-3 sticky top-0 z-30 shadow-xl">
     <div class="flex items-center justify-between mb-2">
       <span class="font-sports text-sm tracking-wider text-emerald-400">⚽ DIEGO POSTER STUDIO</span>
@@ -54,15 +53,12 @@
     </div>
   </div>
 
-  <!-- POSTER CANVAS -->
   <div id="posterArea" style="background-color:#0c1220;" class="w-full max-w-[420px] mt-3 p-3.5 shadow-2xl border border-slate-800">
-    <!-- Header -->
     <div class="text-center mb-2.5">
       <h1 id="outTitle" class="font-sports text-2xl font-bold tracking-wide text-white uppercase">⚽ DIEGO KUNNUMPURAM</h1>
       <p id="outSub" class="text-[11px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">SATURDAY, 28 NOVEMBER 2026 • 6:20 AM</p>
     </div>
 
-    <!-- Scoreboard -->
     <div class="grid grid-cols-3 items-center gap-2 mb-3">
       <div style="background-color:#1d4ed8;" class="rounded-lg py-2 px-3 text-left shadow">
         <span id="outTeamA" class="font-sports text-lg font-bold text-white tracking-wider">BLUE</span>
@@ -75,9 +71,7 @@
       </div>
     </div>
 
-    <!-- Football Pitch (Solid Green + Real Div Stripes) -->
     <div style="background-color:#1b6935;" class="relative w-full rounded-xl border-2 border-white/60 overflow-hidden py-3 px-2 select-none">
-      <!-- Green Grass Stripes -->
       <div class="absolute inset-0 flex flex-col pointer-events-none">
         <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
         <div style="background-color:#16592c;" class="flex-1 w-full"></div>
@@ -91,19 +85,15 @@
         <div style="background-color:#16592c;" class="flex-1 w-full"></div>
       </div>
 
-      <!-- Pitch Markings -->
       <div class="absolute inset-x-0 top-1/2 border-t-2 border-white/50"></div>
       <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border-2 border-white/50"></div>
       <div class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-12 border-b-2 border-x-2 border-white/50"></div>
       <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-36 h-12 border-t-2 border-x-2 border-white/50"></div>
 
-      <!-- Top Team (Red) -->
       <div id="topTeamRows" class="relative z-10 space-y-3 mb-5"></div>
-      <!-- Bottom Team (Blue) -->
       <div id="botTeamRows" class="relative z-10 space-y-3 mt-5"></div>
     </div>
 
-    <!-- Substitutes -->
     <div id="subSection" style="background-color:#0f172a;" class="mt-2.5 border border-slate-800 rounded-xl p-2.5">
       <div class="grid grid-cols-2 gap-2">
         <div>
@@ -117,7 +107,6 @@
       </div>
     </div>
 
-    <!-- Man of the Match -->
     <div id="motmSection" style="background-color:#b45309;" class="mt-2.5 rounded-xl p-2.5 grid grid-cols-2 gap-2 shadow-lg border border-amber-400/50">
       <div onclick="openModal('motm', 0)" class="flex items-center gap-2 cursor-pointer bg-black/25 rounded-lg p-1.5">
         <div id="motmImg0" class="w-11 h-11 rounded-full bg-slate-900 border-2 border-amber-200 overflow-hidden flex items-center justify-center font-bold text-xs shrink-0"></div>
@@ -136,7 +125,6 @@
     </div>
   </div>
 
-  <!-- Edit Player Modal -->
   <div id="editModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xs p-4 space-y-3">
       <div class="flex justify-between items-center">
@@ -168,7 +156,6 @@
     </div>
   </div>
 
-  <!-- Fallback Save Modal -->
   <div id="saveModal" class="fixed inset-0 bg-black/90 z-50 hidden flex-col items-center justify-center p-4">
     <div class="bg-slate-900 p-3 rounded-xl max-w-sm w-full text-center space-y-2">
       <div class="flex justify-between items-center">
@@ -233,7 +220,9 @@
             <span class="absolute -top-1.5 -left-2 px-1.5 py-0.2 rounded ${badgeColor} text-[8px] font-black text-white uppercase">${p.pos}</span>
             ${star}
           </div>
-          <span style="display:inline-block; padding:3px 8px 5px 8px; line-height:1;" class="mt-1 rounded bg-slate-950/90 text-white text-[10px] font-bold whitespace-nowrap shadow">${p.name}</span>
+          <span class="player-label mt-1 px-2 py-0.5 rounded bg-slate-950/90 text-white text-[10px] font-bold whitespace-nowrap shadow">${p.name}</span>
+        </div>`;
+    }
 
     function render() {
       const topRows = fmt === 6 ? [[0], [1, 2, 3], [4, 5]] : [[0], [1, 2, 3], [6], [4, 5]];
@@ -335,7 +324,7 @@
       f.style.display = f.style.display === 'none' ? 'block' : 'none';
     }
 
-        async function downloadPoster() {
+    async function downloadPoster() {
       const btn = document.getElementById('dlBtn');
       btn.textContent = 'Saving...';
       const canvas = await html2canvas(document.getElementById('posterArea'), {
@@ -343,7 +332,7 @@
         useCORS: true,
         backgroundColor: '#0c1220',
         onclone: (doc) => {
-          doc.querySelectorAll('#posterArea .mt-1').forEach(el => {
+          doc.querySelectorAll('.player-label').forEach(el => {
             el.style.paddingTop = '1px';
             el.style.paddingBottom = '6px';
           });
