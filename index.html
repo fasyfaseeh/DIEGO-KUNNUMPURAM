@@ -11,7 +11,20 @@
     body { font-family: 'Inter', sans-serif; background: #090d16; color: #f8fafc; }
     .font-sports { font-family: 'Oswald', sans-serif; }
     .pitch-bg {
-      background: repeating-linear-gradient(to bottom, #1b6935 0px, #1b6935 38px, #16592c 38px, #16592c 76px);
+      background-color: #1b6935;
+      background-image: linear-gradient(
+        to bottom,
+        #1b6935 0%, #1b6935 10%,
+        #16592c 10%, #16592c 20%,
+        #1b6935 20%, #1b6935 30%,
+        #16592c 30%, #16592c 40%,
+        #1b6935 40%, #1b6935 50%,
+        #16592c 50%, #16592c 60%,
+        #1b6935 60%, #1b6935 70%,
+        #16592c 70%, #16592c 80%,
+        #1b6935 80%, #1b6935 90%,
+        #16592c 90%, #16592c 100%
+      );
     }
     .team-blue { background: linear-gradient(135deg, #2563eb 0%, #172554 100%); }
     .team-red { background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); }
@@ -175,10 +188,10 @@
     let fmt = 6;
     const data = {
       top: [
-        { name: 'Faseeh', pos: 'GK', img: '', star: false },
+        { name: 'Sajid', pos: 'GK', img: '', star: false },
         { name: 'Noufal TC', pos: 'LWB', img: '', star: false },
-        { name: 'Salahuddeen', pos: 'CB', img: '', star: false },
-        { name: 'Najmu', pos: 'RWB', img: '', star: false },
+        { name: 'Faseeh', pos: 'MID', img: '', star: false },
+        { name: 'Naimu', pos: 'RWB', img: '', star: false },
         { name: 'Noufal P', pos: 'LF', img: '', star: true },
         { name: 'Shamsad', pos: 'RF', img: '', star: false },
         { name: 'Mid Player', pos: 'CM', img: '', star: false }
