@@ -101,7 +101,7 @@
       </div>
     </div>
 
-    <!-- Vibrant Football Pitch (Image 1 Style) -->
+    <!-- Vibrant Football Pitch -->
     <div id="pitchBox" style="background-color:#4c9624;" class="relative w-full rounded-xl overflow-hidden py-4 px-2 select-none shadow-inner">
       <!-- Grass Stripes -->
       <div class="absolute inset-0 flex flex-col pointer-events-none">
@@ -200,15 +200,9 @@
           <button onclick="clearPhoto()" class="w-full py-1 rounded bg-slate-800 text-[11px] text-rose-400 font-bold">Remove Photo</button>
         </div>
       </div>
-      <div class="grid grid-cols-3 gap-2">
-        <div class="col-span-2">
-          <label class="text-[10px] text-slate-400 font-bold">PLAYER NAME</label>
-          <input id="mName" type="text" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white font-bold">
-        </div>
-        <div>
-          <label class="text-[10px] text-slate-400 font-bold">POS</label>
-          <input id="mPos" type="text" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white font-bold uppercase">
-        </div>
+      <div>
+        <label class="text-[10px] text-slate-400 font-bold">PLAYER NAME</label>
+        <input id="mName" type="text" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white font-bold">
       </div>
       <label class="flex items-center gap-2 text-xs text-amber-300 font-bold cursor-pointer">
         <input id="mStar" type="checkbox" class="accent-amber-400"> ★ Star / Goalscorer Badge
@@ -232,33 +226,33 @@
     let fmt = 6;
     const data = {
       top: [
-        { name: 'Sajid', pos: 'GK', img: '', star: false },
-        { name: 'Noufal TC', pos: 'LWB', img: '', star: false },
-        { name: 'Faseeh', pos: 'MID', img: '', star: false },
-        { name: 'Naimu', pos: 'RWB', img: '', star: false },
-        { name: 'Noufal P', pos: 'LF', img: '', star: true },
-        { name: 'Shamsad', pos: 'RF', img: '', star: false },
-        { name: 'Mid Player', pos: 'CM', img: '', star: false }
+        { name: 'Sajid', img: '', star: false },
+        { name: 'Noufal TC', img: '', star: false },
+        { name: 'Faseeh', img: '', star: false },
+        { name: 'Naimu', img: '', star: false },
+        { name: 'Noufal P', img: '', star: true },
+        { name: 'Shamsad', img: '', star: false },
+        { name: 'Mid Player', img: '', star: false }
       ],
       bot: [
-        { name: 'Fawas', pos: 'LF', img: '', star: false },
-        { name: 'Saleem', pos: 'RF', img: '', star: false },
-        { name: 'Ajlab', pos: 'LWB', img: '', star: false },
-        { name: 'Yoonus', pos: 'CB', img: '', star: false },
-        { name: 'Hudaif', pos: 'RWB', img: '', star: false },
-        { name: 'Mansoor', pos: 'GK', img: '', star: false },
-        { name: 'Extra', pos: 'CM', img: '', star: false }
+        { name: 'Fawas', img: '', star: false },
+        { name: 'Saleem', img: '', star: false },
+        { name: 'Ajlab', img: '', star: false },
+        { name: 'Yoonus', img: '', star: false },
+        { name: 'Hudaif', img: '', star: false },
+        { name: 'Mansoor', img: '', star: false },
+        { name: 'Extra', img: '', star: false }
       ],
       subRed: [
-        { name: 'Ashkar', pos: 'SUB', img: '', star: false },
-        { name: 'Ikram', pos: 'SUB', img: '', star: true }
+        { name: 'Ashkar', img: '', star: false },
+        { name: 'Ikram', img: '', star: true }
       ],
       subBlue: [
-        { name: 'Nidal', pos: 'SUB', img: '', star: false }
+        { name: 'Nidal', img: '', star: false }
       ],
       motm: [
-        { name: 'Faseeh', pos: 'MOTM', img: '', star: true },
-        { name: 'Noufal TC', pos: 'MOTM', img: '', star: true }
+        { name: 'Faseeh', img: '', star: true },
+        { name: 'Noufal TC', img: '', star: true }
       ]
     };
 
@@ -279,7 +273,6 @@
         <div onclick="openModal('${group}', ${idx})" style="width:90px;text-align:center;cursor:pointer;">
           <div style="position:relative;width:48px;height:48px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:2.5px solid ${accentHex};box-shadow:0 3px 6px rgba(0,0,0,0.45);">
             <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;border:1.5px solid #ffffff;">${avatar}</div>
-            <div style="position:absolute;top:-5px;left:-8px;padding:1px 5px;border-radius:3px;background-color:${accentHex};color:#ffffff;font-size:8px;font-weight:800;line-height:1.2;text-transform:uppercase;box-shadow:0 1px 2px rgba(0,0,0,0.4);">${p.pos}</div>
             ${star}
           </div>
           <div class="name-pill" style="border-bottom:2.5px solid ${accentHex};">
@@ -331,7 +324,6 @@
       cur = { group, idx, tempImg: data[group][idx].img };
       const p = data[group][idx];
       document.getElementById('mName').value = p.name;
-      document.getElementById('mPos').value = p.pos;
       document.getElementById('mStar').checked = p.star;
       updateModalPreview();
       document.getElementById('editModal').classList.remove('hidden');
@@ -361,7 +353,6 @@
     function saveModal() {
       const p = data[cur.group][cur.idx];
       p.name = document.getElementById('mName').value || 'Player';
-      p.pos = document.getElementById('mPos').value || 'PL';
       p.star = document.getElementById('mStar').checked;
       p.img = cur.tempImg;
       closeModal();
