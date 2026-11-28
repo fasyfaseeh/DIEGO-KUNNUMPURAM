@@ -10,25 +10,6 @@
   <style>
     body { font-family: 'Inter', sans-serif; background: #090d16; color: #f8fafc; }
     .font-sports { font-family: 'Oswald', sans-serif; }
-    .pitch-bg {
-      background-color: #1b6935;
-      background-image: linear-gradient(
-        to bottom,
-        #1b6935 0%, #1b6935 10%,
-        #16592c 10%, #16592c 20%,
-        #1b6935 20%, #1b6935 30%,
-        #16592c 30%, #16592c 40%,
-        #1b6935 40%, #1b6935 50%,
-        #16592c 50%, #16592c 60%,
-        #1b6935 60%, #1b6935 70%,
-        #16592c 70%, #16592c 80%,
-        #1b6935 80%, #1b6935 90%,
-        #16592c 90%, #16592c 100%
-      );
-    }
-    .team-blue { background: linear-gradient(135deg, #2563eb 0%, #172554 100%); }
-    .team-red { background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); }
-    .motm-gold { background: linear-gradient(90deg, #926c15 0%, #eab308 50%, #71510d 100%); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center pb-10">
@@ -74,7 +55,7 @@
   </div>
 
   <!-- POSTER CANVAS -->
-  <div id="posterArea" class="w-full max-w-[420px] bg-[#0c1220] mt-3 p-3.5 shadow-2xl border border-slate-800">
+  <div id="posterArea" style="background-color:#0c1220;" class="w-full max-w-[420px] mt-3 p-3.5 shadow-2xl border border-slate-800">
     <!-- Header -->
     <div class="text-center mb-2.5">
       <h1 id="outTitle" class="font-sports text-2xl font-bold tracking-wide text-white uppercase">⚽ DIEGO KUNNUMPURAM</h1>
@@ -83,24 +64,38 @@
 
     <!-- Scoreboard -->
     <div class="grid grid-cols-3 items-center gap-2 mb-3">
-      <div class="team-blue rounded-lg py-2 px-3 text-left shadow">
+      <div style="background-color:#1d4ed8;" class="rounded-lg py-2 px-3 text-left shadow">
         <span id="outTeamA" class="font-sports text-lg font-bold text-white tracking-wider">BLUE</span>
       </div>
       <div class="text-center font-sports text-3xl font-bold text-white tracking-widest">
         <span id="outScoreA">0</span> : <span id="outScoreB">2</span>
       </div>
-      <div class="team-red rounded-lg py-2 px-3 text-right shadow">
+      <div style="background-color:#b91c1c;" class="rounded-lg py-2 px-3 text-right shadow">
         <span id="outTeamB" class="font-sports text-lg font-bold text-white tracking-wider">RED</span>
       </div>
     </div>
 
-    <!-- Football Pitch -->
-    <div class="relative w-full pitch-bg rounded-xl border-2 border-white/50 overflow-hidden py-3 px-2 select-none">
+    <!-- Football Pitch (Solid Green + Real Div Stripes) -->
+    <div style="background-color:#1b6935;" class="relative w-full rounded-xl border-2 border-white/60 overflow-hidden py-3 px-2 select-none">
+      <!-- Green Grass Stripes -->
+      <div class="absolute inset-0 flex flex-col pointer-events-none">
+        <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
+        <div style="background-color:#16592c;" class="flex-1 w-full"></div>
+        <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
+        <div style="background-color:#16592c;" class="flex-1 w-full"></div>
+        <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
+        <div style="background-color:#16592c;" class="flex-1 w-full"></div>
+        <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
+        <div style="background-color:#16592c;" class="flex-1 w-full"></div>
+        <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
+        <div style="background-color:#16592c;" class="flex-1 w-full"></div>
+      </div>
+
       <!-- Pitch Markings -->
-      <div class="absolute inset-x-0 top-1/2 border-t-2 border-white/40"></div>
-      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border-2 border-white/40"></div>
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-12 border-b-2 border-x-2 border-white/40"></div>
-      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-36 h-12 border-t-2 border-x-2 border-white/40"></div>
+      <div class="absolute inset-x-0 top-1/2 border-t-2 border-white/50"></div>
+      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border-2 border-white/50"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-12 border-b-2 border-x-2 border-white/50"></div>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-36 h-12 border-t-2 border-x-2 border-white/50"></div>
 
       <!-- Top Team (Red) -->
       <div id="topTeamRows" class="relative z-10 space-y-3 mb-5"></div>
@@ -109,7 +104,7 @@
     </div>
 
     <!-- Substitutes -->
-    <div id="subSection" class="mt-2.5 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+    <div id="subSection" style="background-color:#0f172a;" class="mt-2.5 border border-slate-800 rounded-xl p-2.5">
       <div class="grid grid-cols-2 gap-2">
         <div>
           <p class="text-[10px] font-extrabold text-red-400 uppercase mb-1.5">RED SUBSTITUTES</p>
@@ -123,15 +118,15 @@
     </div>
 
     <!-- Man of the Match -->
-    <div id="motmSection" class="mt-2.5 motm-gold rounded-xl p-2.5 grid grid-cols-2 gap-2 shadow-lg">
-      <div onclick="openModal('motm', 0)" class="flex items-center gap-2 cursor-pointer bg-black/20 rounded-lg p-1.5">
+    <div id="motmSection" style="background-color:#b45309;" class="mt-2.5 rounded-xl p-2.5 grid grid-cols-2 gap-2 shadow-lg border border-amber-400/50">
+      <div onclick="openModal('motm', 0)" class="flex items-center gap-2 cursor-pointer bg-black/25 rounded-lg p-1.5">
         <div id="motmImg0" class="w-11 h-11 rounded-full bg-slate-900 border-2 border-amber-200 overflow-hidden flex items-center justify-center font-bold text-xs shrink-0"></div>
         <div class="min-w-0">
           <p class="text-[9px] font-extrabold text-amber-100 uppercase">★ MAN OF THE MATCH</p>
           <p id="motmName0" class="font-sports text-sm font-bold text-white truncate">Faseeh</p>
         </div>
       </div>
-      <div onclick="openModal('motm', 1)" class="flex items-center gap-2 cursor-pointer bg-black/20 rounded-lg p-1.5">
+      <div onclick="openModal('motm', 1)" class="flex items-center gap-2 cursor-pointer bg-black/25 rounded-lg p-1.5">
         <div id="motmImg1" class="w-11 h-11 rounded-full bg-slate-900 border-2 border-amber-200 overflow-hidden flex items-center justify-center font-bold text-xs shrink-0"></div>
         <div class="min-w-0">
           <p class="text-[9px] font-extrabold text-amber-100 uppercase">★ MAN OF THE MATCH</p>
