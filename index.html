@@ -102,7 +102,7 @@
       </div>
     </div>
 
-    <!-- Wide Football Pitch (Exact previous vibrant green & size) -->
+    <!-- Wide Football Pitch -->
     <div id="pitchBox" style="background-color:#4c9624;" class="relative w-full overflow-hidden py-2 px-1 select-none">
       <!-- Grass Stripes -->
       <div class="absolute inset-0 flex flex-col pointer-events-none">
@@ -137,7 +137,7 @@
       <div id="botTeamRows" class="relative z-10 space-y-1.5 mt-2.5"></div>
     </div>
 
-    <!-- Substitutes (3 per side, cleanly removable without empty space) -->
+    <!-- Substitutes -->
     <div id="subSection" style="background-color:#0f172a;" class="mt-2 border border-slate-800 rounded-xl p-2.5">
       <div class="grid grid-cols-2 gap-2">
         <div>
@@ -151,7 +151,7 @@
       </div>
     </div>
 
-    <!-- Man of the Match (Single Player - Unchanged) -->
+    <!-- Man of the Match -->
     <div id="motmSection" style="background:linear-gradient(90deg,#78350f,#b45309,#d97706);" class="mt-2 rounded-xl p-2 shadow-lg border border-amber-400/50">
       <div onclick="openModal('motm', 0)" class="flex items-center gap-3 cursor-pointer bg-black/20 rounded-lg px-3 py-1.5">
         <div id="motmImg0" class="w-11 h-11 rounded-full bg-slate-900 border-2 border-amber-200 overflow-hidden flex items-center justify-center font-bold text-sm shrink-0"></div>
@@ -162,7 +162,7 @@
       </div>
     </div>
 
-    <!-- Player of the Month (3 Equal Columns at Bottom) -->
+    <!-- Player of the Month (3 Equal Columns with 1, 2, 3 Rank Badges on Top-Right) -->
     <div id="potmSection" style="background-color:#0f172a;" class="mt-2 rounded-xl p-2 border border-slate-800 shadow">
       <p class="text-[9.5px] font-extrabold text-emerald-400 uppercase tracking-wider text-center mb-1.5">🏆 PLAYER OF THE MONTH</p>
       <div id="potmGrid" class="grid grid-cols-3 gap-2"></div>
@@ -342,14 +342,25 @@
         ? `<img src="${m.img}" style="width:100%;height:100%;object-fit:cover;">`
         : initials(m.name);
 
-      document.getElementById('potmGrid').innerHTML = data.potm.map((p, i) => `
-        <div onclick="openModal('potm', ${i})" style="background-color:#1e293b;text-align:center;" class="rounded-lg py-1.5 px-1 border border-slate-700 cursor-pointer">
+      const rankStyles = [
+        { bg: '#facc15', text: '#090d16', border: '#fde047' }, // 1st - Gold
+        { bg: '#cbd5e1', text: '#090d16', border: '#f1f5f9' }, // 2nd - Silver
+        { bg: '#d97706', text: '#ffffff', border: '#fbbf24' }  // 3rd - Bronze
+      ];
+
+      document.getElementById('potmGrid').innerHTML = data.potm.map((p, i) => {
+        const rk = rankStyles[i];
+        return `
+        <div onclick="openModal('potm', ${i})" style="position:relative;background-color:#1e293b;text-align:center;" class="rounded-lg py-1.5 px-1 border border-slate-700 cursor-pointer">
+          <div class="potm-rank-badge" style="position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:9999px;background-color:${rk.bg};color:${rk.text};border:1px solid ${rk.border};font-size:9.5px;font-weight:900;line-height:14px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,0.5);">
+            <span class="potm-rank-num">${i + 1}</span>
+          </div>
           <div style="width:32px;height:32px;margin:0 auto;border-radius:9999px;background-color:#0f172a;border:1.5px solid #10b981;overflow:hidden;">
             ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:29px;font-size:9.5px;font-weight:800;color:#6ee7b7;">${initials(p.name)}</span>`}
           </div>
           <span class="potm-name block text-[10px] font-bold text-white mt-1 truncate">${p.name}</span>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     function openModal(group, idx) {
@@ -438,6 +449,10 @@
             clonedDoc.querySelectorAll('.name-pill-text').forEach(el => {
               el.style.position = 'relative';
               el.style.top = '-2.5px';
+            });
+            clonedDoc.querySelectorAll('.potm-rank-num').forEach(el => {
+              el.style.position = 'relative';
+              el.style.top = '-2px';
             });
           }
         });
