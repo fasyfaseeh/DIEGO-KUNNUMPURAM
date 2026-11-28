@@ -6,20 +6,27 @@
   <title>DIEGO KUNNUMPURAM - Matchday Lineup</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background: #090d16; color: #f8fafc; }
-    .font-sports { font-family: 'Oswald', sans-serif; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .font-sports {
+      font-family: 'Oswald', sans-serif;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center pb-10">
+<body class="min-h-screen flex flex-col items-center pb-12">
 
+  <!-- Control Panel -->
   <div class="w-full max-w-md bg-slate-900 border-b border-slate-800 p-3 sticky top-0 z-30 shadow-xl">
     <div class="flex items-center justify-between mb-2">
       <span class="font-sports text-sm tracking-wider text-emerald-400">⚽ DIEGO POSTER STUDIO</span>
       <div class="flex gap-1.5">
         <button onclick="toggleForm()" class="px-2.5 py-1 rounded bg-slate-800 text-xs font-bold text-slate-300">Hide/Show</button>
-        <button onclick="downloadPoster()" id="dlBtn" class="px-3 py-1 rounded bg-emerald-500 text-slate-950 text-xs font-extrabold">⬇ HD Poster</button>
+        <button onclick="downloadPoster()" id="dlBtn" class="px-3 py-1 rounded bg-emerald-500 text-slate-950 text-xs font-extrabold shadow">⬇ HD Poster</button>
       </div>
     </div>
 
@@ -53,12 +60,15 @@
     </div>
   </div>
 
+  <!-- POSTER AREA -->
   <div id="posterArea" style="background-color:#0c1220;" class="w-full max-w-[420px] mt-3 p-3.5 shadow-2xl border border-slate-800">
-    <div class="text-center mb-2.5">
+    <!-- Header -->
+    <div style="text-align:center;" class="mb-2.5">
       <h1 id="outTitle" class="font-sports text-2xl font-bold tracking-wide text-white uppercase">⚽ DIEGO KUNNUMPURAM</h1>
       <p id="outSub" class="text-[11px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">SATURDAY, 28 NOVEMBER 2026 • 6:20 AM</p>
     </div>
 
+    <!-- Scoreboard -->
     <div class="grid grid-cols-3 items-center gap-2 mb-3">
       <div style="background-color:#1d4ed8;" class="rounded-lg py-2 px-3 text-left shadow">
         <span id="outTeamA" class="font-sports text-lg font-bold text-white tracking-wider">BLUE</span>
@@ -71,10 +81,10 @@
       </div>
     </div>
 
-    <div style="background-color:#1b6935;" class="relative w-full rounded-xl border-2 border-white/60 overflow-hidden py-3 px-2 select-none">
+    <!-- Green Football Pitch -->
+    <div id="pitchBox" style="background-color:#1b6935;" class="relative w-full rounded-xl border-2 border-white/70 overflow-hidden py-3.5 px-2 select-none">
+      <!-- Pitch Stripes -->
       <div class="absolute inset-0 flex flex-col pointer-events-none">
-        <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
-        <div style="background-color:#16592c;" class="flex-1 w-full"></div>
         <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
         <div style="background-color:#16592c;" class="flex-1 w-full"></div>
         <div style="background-color:#1b6935;" class="flex-1 w-full"></div>
@@ -85,15 +95,18 @@
         <div style="background-color:#16592c;" class="flex-1 w-full"></div>
       </div>
 
-      <div class="absolute inset-x-0 top-1/2 border-t-2 border-white/50"></div>
-      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border-2 border-white/50"></div>
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-12 border-b-2 border-x-2 border-white/50"></div>
-      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-36 h-12 border-t-2 border-x-2 border-white/50"></div>
+      <!-- Pitch Lines -->
+      <div class="absolute inset-x-0 top-1/2 border-t-2 border-white/50 pointer-events-none"></div>
+      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border-2 border-white/50 pointer-events-none"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-12 border-b-2 border-x-2 border-white/50 pointer-events-none"></div>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-36 h-12 border-t-2 border-x-2 border-white/50 pointer-events-none"></div>
 
+      <!-- Teams -->
       <div id="topTeamRows" class="relative z-10 space-y-3 mb-5"></div>
       <div id="botTeamRows" class="relative z-10 space-y-3 mt-5"></div>
     </div>
 
+    <!-- Substitutes -->
     <div id="subSection" style="background-color:#0f172a;" class="mt-2.5 border border-slate-800 rounded-xl p-2.5">
       <div class="grid grid-cols-2 gap-2">
         <div>
@@ -107,24 +120,26 @@
       </div>
     </div>
 
+    <!-- Man of the Match -->
     <div id="motmSection" style="background-color:#b45309;" class="mt-2.5 rounded-xl p-2.5 grid grid-cols-2 gap-2 shadow-lg border border-amber-400/50">
       <div onclick="openModal('motm', 0)" class="flex items-center gap-2 cursor-pointer bg-black/25 rounded-lg p-1.5">
         <div id="motmImg0" class="w-11 h-11 rounded-full bg-slate-900 border-2 border-amber-200 overflow-hidden flex items-center justify-center font-bold text-xs shrink-0"></div>
         <div class="min-w-0">
           <p class="text-[9px] font-extrabold text-amber-100 uppercase">★ MAN OF THE MATCH</p>
-          <p id="motmName0" class="font-sports text-sm font-bold text-white truncate">Faseeh</p>
+          <p id="motmName0" class="font-sports text-sm font-bold text-white">Faseeh</p>
         </div>
       </div>
       <div onclick="openModal('motm', 1)" class="flex items-center gap-2 cursor-pointer bg-black/25 rounded-lg p-1.5">
         <div id="motmImg1" class="w-11 h-11 rounded-full bg-slate-900 border-2 border-amber-200 overflow-hidden flex items-center justify-center font-bold text-xs shrink-0"></div>
         <div class="min-w-0">
           <p class="text-[9px] font-extrabold text-amber-100 uppercase">★ MAN OF THE MATCH</p>
-          <p id="motmName1" class="font-sports text-sm font-bold text-white truncate">Noufal TC</p>
+          <p id="motmName1" class="font-sports text-sm font-bold text-white">Noufal TC</p>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Edit Player Modal -->
   <div id="editModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xs p-4 space-y-3">
       <div class="flex justify-between items-center">
@@ -156,6 +171,7 @@
     </div>
   </div>
 
+  <!-- Save Image Preview Modal -->
   <div id="saveModal" class="fixed inset-0 bg-black/90 z-50 hidden flex-col items-center justify-center p-4">
     <div class="bg-slate-900 p-3 rounded-xl max-w-sm w-full text-center space-y-2">
       <div class="flex justify-between items-center">
@@ -206,21 +222,23 @@
       return n.trim().split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'PL';
     }
 
-    function playerCard(p, group, idx, ringColor, badgeColor) {
+    function playerCard(p, group, idx, ringColor, badgeHex) {
       const avatar = p.img
-        ? `<img src="${p.img}" class="w-full h-full object-cover">`
-        : `<span class="text-xs font-extrabold text-white">${initials(p.name)}</span>`;
+        ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+        : `<span style="display:block;width:100%;text-align:center;line-height:44px;font-size:12px;font-weight:800;color:#ffffff;">${initials(p.name)}</span>`;
       const star = p.star
-        ? `<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black flex items-center justify-center shadow">★</span>`
+        ? `<div style="position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:10px;font-weight:900;text-align:center;line-height:16px;">★</div>`
         : '';
       return `
-        <div onclick="openModal('${group}', ${idx})" class="flex flex-col items-center cursor-pointer w-20">
-          <div class="relative w-12 h-12 rounded-full bg-slate-900 border-[2.5px] ${ringColor} flex items-center justify-center shadow-md">
-            <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center">${avatar}</div>
-            <span class="absolute -top-1.5 -left-2 px-1.5 py-0.2 rounded ${badgeColor} text-[8px] font-black text-white uppercase">${p.pos}</span>
+        <div onclick="openModal('${group}', ${idx})" style="width:84px;text-align:center;cursor:pointer;">
+          <div style="position:relative;width:48px;height:48px;margin:0 auto;border-radius:9999px;background-color:#0f172a;" class="border-[2.5px] ${ringColor} shadow-md">
+            <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;">${avatar}</div>
+            <div style="position:absolute;top:-6px;left:-8px;padding:1px 5px;border-radius:4px;background-color:${badgeHex};color:#ffffff;font-size:8px;font-weight:800;line-height:1.2;text-transform:uppercase;">${p.pos}</div>
             ${star}
           </div>
-          <span class="player-label mt-1 px-2 py-0.5 rounded bg-slate-950/90 text-white text-[10px] font-bold whitespace-nowrap shadow">${p.name}</span>
+          <div style="margin-top:4px;text-align:center;">
+            <span class="player-name-box" style="display:inline-block;background-color:#090d16;color:#ffffff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;line-height:1.1;white-space:nowrap;">${p.name}</span>
+          </div>
         </div>`;
     }
 
@@ -229,31 +247,37 @@
       const botRows = fmt === 6 ? [[0, 1], [2, 3, 4], [5]] : [[0, 1], [6], [2, 3, 4], [5]];
 
       document.getElementById('topTeamRows').innerHTML = topRows.map(r =>
-        `<div class="flex justify-around items-center">${r.map(i => playerCard(data.top[i], 'top', i, 'border-red-500', 'bg-red-600')).join('')}</div>`
+        `<div class="flex justify-around items-center">${r.map(i => playerCard(data.top[i], 'top', i, 'border-red-500', '#dc2626')).join('')}</div>`
       ).join('');
 
       document.getElementById('botTeamRows').innerHTML = botRows.map(r =>
-        `<div class="flex justify-around items-center">${r.map(i => playerCard(data.bot[i], 'bot', i, 'border-blue-500', 'bg-blue-600')).join('')}</div>`
+        `<div class="flex justify-around items-center">${r.map(i => playerCard(data.bot[i], 'bot', i, 'border-blue-500', '#2563eb')).join('')}</div>`
       ).join('');
 
       document.getElementById('redSubs').innerHTML = data.subRed.map((p, i) =>
-        `<div onclick="openModal('subRed', ${i})" class="flex flex-col items-center cursor-pointer">
-          <div class="w-9 h-9 rounded-full bg-slate-800 border-2 border-red-500 overflow-hidden flex items-center justify-center text-[10px] font-bold">${p.img ? `<img src="${p.img}" class="w-full h-full object-cover">` : initials(p.name)}</div>
-          <span class="text-[9px] font-bold text-slate-200 mt-0.5">${p.name}</span>
+        `<div onclick="openModal('subRed', ${i})" style="text-align:center;cursor:pointer;">
+          <div style="width:36px;height:36px;margin:0 auto;border-radius:9999px;background-color:#1e293b;overflow:hidden;" class="border-2 border-red-500">
+            ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:32px;font-size:10px;font-weight:700;color:#fff;">${initials(p.name)}</span>`}
+          </div>
+          <span style="display:block;font-size:9px;font-weight:700;color:#e2e8f0;margin-top:2px;">${p.name}</span>
         </div>`
       ).join('');
 
       document.getElementById('blueSubs').innerHTML = data.subBlue.map((p, i) =>
-        `<div onclick="openModal('subBlue', ${i})" class="flex flex-col items-center cursor-pointer">
-          <div class="w-9 h-9 rounded-full bg-slate-800 border-2 border-blue-500 overflow-hidden flex items-center justify-center text-[10px] font-bold">${p.img ? `<img src="${p.img}" class="w-full h-full object-cover">` : initials(p.name)}</div>
-          <span class="text-[9px] font-bold text-slate-200 mt-0.5">${p.name}</span>
+        `<div onclick="openModal('subBlue', ${i})" style="text-align:center;cursor:pointer;">
+          <div style="width:36px;height:36px;margin:0 auto;border-radius:9999px;background-color:#1e293b;overflow:hidden;" class="border-2 border-blue-500">
+            ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:32px;font-size:10px;font-weight:700;color:#fff;">${initials(p.name)}</span>`}
+          </div>
+          <span style="display:block;font-size:9px;font-weight:700;color:#e2e8f0;margin-top:2px;">${p.name}</span>
         </div>`
       ).join('');
 
       [0, 1].forEach(i => {
         const m = data.motm[i];
         document.getElementById('motmName' + i).textContent = m.name;
-        document.getElementById('motmImg' + i).innerHTML = m.img ? `<img src="${m.img}" class="w-full h-full object-cover">` : initials(m.name);
+        document.getElementById('motmImg' + i).innerHTML = m.img
+          ? `<img src="${m.img}" style="width:100%;height:100%;object-fit:cover;">`
+          : initials(m.name);
       });
     }
 
@@ -270,7 +294,9 @@
 
     function updateModalPreview() {
       const box = document.getElementById('modalPreview');
-      box.innerHTML = cur.tempImg ? `<img src="${cur.tempImg}" class="w-full h-full object-cover">` : initials(document.getElementById('mName').value);
+      box.innerHTML = cur.tempImg
+        ? `<img src="${cur.tempImg}" class="w-full h-full object-cover">`
+        : initials(document.getElementById('mName').value);
     }
 
     function handlePhoto(e) {
@@ -281,7 +307,10 @@
       reader.readAsDataURL(file);
     }
 
-    function clearPhoto() { cur.tempImg = ''; updateModalPreview(); }
+    function clearPhoto() {
+      cur.tempImg = '';
+      updateModalPreview();
+    }
 
     function saveModal() {
       const p = data[cur.group][cur.idx];
@@ -327,25 +356,29 @@
     async function downloadPoster() {
       const btn = document.getElementById('dlBtn');
       btn.textContent = 'Saving...';
-      const canvas = await html2canvas(document.getElementById('posterArea'), {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#0c1220',
-        onclone: (doc) => {
-          doc.querySelectorAll('.player-label').forEach(el => {
-            el.style.paddingTop = '1px';
-            el.style.paddingBottom = '6px';
-          });
-        }
-      });
-      const url = canvas.toDataURL('image/png');
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'DIEGO_MATCHDAY.png';
-      a.click();
-      document.getElementById('finalImg').src = url;
-      document.getElementById('saveModal').classList.remove('hidden');
-      document.getElementById('saveModal').classList.add('flex');
+      try {
+        const canvas = await html2canvas(document.getElementById('posterArea'), {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#0c1220',
+          onclone: (clonedDoc) => {
+            clonedDoc.querySelectorAll('.player-name-box').forEach(el => {
+              el.style.paddingTop = '1px';
+              el.style.paddingBottom = '6px';
+            });
+          }
+        });
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'DIEGO_MATCHDAY.png';
+        a.click();
+        document.getElementById('finalImg').src = url;
+        document.getElementById('saveModal').classList.remove('hidden');
+        document.getElementById('saveModal').classList.add('flex');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
       btn.textContent = '⬇ HD Poster';
     }
 
