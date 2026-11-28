@@ -335,10 +335,20 @@
       f.style.display = f.style.display === 'none' ? 'block' : 'none';
     }
 
-    async function downloadPoster() {
+        async function downloadPoster() {
       const btn = document.getElementById('dlBtn');
       btn.textContent = 'Saving...';
-      const canvas = await html2canvas(document.getElementById('posterArea'), { scale: 2, useCORS: true, backgroundColor: '#0c1220' });
+      const canvas = await html2canvas(document.getElementById('posterArea'), {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#0c1220',
+        onclone: (doc) => {
+          doc.querySelectorAll('#posterArea .mt-1').forEach(el => {
+            el.style.paddingTop = '1px';
+            el.style.paddingBottom = '6px';
+          });
+        }
+      });
       const url = canvas.toDataURL('image/png');
       const a = document.createElement('a');
       a.href = url;
