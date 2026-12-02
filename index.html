@@ -79,6 +79,18 @@
         <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkPotm" checked onchange="toggleExtras()" class="accent-emerald-400"> POTM</label>
       </div>
 
+      <!-- Center Player Vertical Position Sliders (Also Draggable on Pitch) -->
+      <div class="pt-1 border-t border-slate-800/80 grid grid-cols-2 gap-2">
+        <div class="flex items-center gap-1.5 bg-slate-950 px-2 py-1 rounded border border-red-900/60">
+          <span class="text-[9.5px] font-bold text-red-400 shrink-0">RED MID:</span>
+          <input id="topMidRange" type="range" min="0" max="42" value="0" oninput="updateMidPos('top', this.value)" class="w-full accent-red-500 h-1.5">
+        </div>
+        <div class="flex items-center gap-1.5 bg-slate-950 px-2 py-1 rounded border border-blue-900/60">
+          <span class="text-[9.5px] font-bold text-blue-400 shrink-0">BLUE MID:</span>
+          <input id="botMidRange" type="range" min="-42" max="0" value="0" oninput="updateMidPos('bot', this.value)" class="w-full accent-blue-500 h-1.5">
+        </div>
+      </div>
+
       <!-- Pitch Turf Color Selector (10 Styles) -->
       <div class="pt-1 border-t border-slate-800/80 flex items-center justify-between gap-2">
         <span class="text-[10px] text-slate-400 font-bold shrink-0">🌱 PITCH:</span>
@@ -89,10 +101,19 @@
 
   <!-- POSTER AREA -->
   <div id="posterArea" style="background-color:#0c1220;" class="w-full max-w-[440px] mt-3 p-2 shadow-2xl border border-slate-800">
-    <!-- Header -->
-    <div style="text-align:center;" class="mb-2 pt-0.5">
-      <h1 id="outTitle" class="font-sports text-2xl font-bold tracking-wide text-white uppercase">⚽ DIEGO KUNNUMPURAM</h1>
-      <p id="outSub" class="text-[11px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">SATURDAY, 28 NOVEMBER 2026 • 6:20 AM</p>
+    <!-- Header with Left & Right Team Logo Slots (Football Icon Removed) -->
+    <div class="flex items-center justify-center gap-2.5 mb-2 pt-0.5 px-1">
+      <div id="logoSlotLeft" onclick="triggerLogoUpload('left')" title="Upload Left Team Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
+        <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
+      </div>
+      <div style="text-align:center;" class="min-w-0">
+        <h1 id="outTitle" class="font-sports text-2xl font-bold tracking-wide text-white uppercase leading-tight">DIEGO KUNNUMPURAM</h1>
+        <p id="outSub" class="text-[10.5px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">SATURDAY, 28 NOVEMBER 2026 • 6:20 AM</p>
+      </div>
+      <div id="logoSlotRight" onclick="triggerLogoUpload('right')" title="Upload Right Team Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
+        <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
+      </div>
+      <input id="logoFileInput" type="file" accept="image/*" class="hidden" onchange="handleLogoFile(event)">
     </div>
 
     <!-- Scoreboard -->
@@ -108,7 +129,7 @@
       </div>
     </div>
 
-    <!-- Wide Football Pitch (Exact Dimensions & Lines Unchanged) -->
+    <!-- Wide Football Pitch -->
     <div id="pitchBox" style="background-color:#4c9624;" class="relative w-full overflow-hidden py-2 px-1 select-none">
       <!-- Grass Stripes -->
       <div id="pitchStripes" class="absolute inset-0 flex flex-col pointer-events-none">
@@ -218,18 +239,21 @@
   <script>
     let fmt = 6;
     let curPitchIdx = 0;
+    let midOffset = { top: 0, bot: 0 };
+    let activeLogoSide = 'left';
+    let logos = { left: '', right: '' };
 
     const pitchThemes = [
-      { name: 'Fresh Green', a: '#488f21', b: '#57a62b' },     // 1. Default Vibrant Green
-      { name: 'Dark Turf', a: '#1b5e32', b: '#23753f' },       // 2. Deep Stadium Green
-      { name: 'Forest Green', a: '#144524', b: '#1b582f' },    // 3. Extra Dark Green
-      { name: 'Yellowish Grass', a: '#6e8c23', b: '#82a32b' }, // 4. Sun-Kissed Yellow-Green
-      { name: 'Golden Lime', a: '#859624', b: '#9cb02c' },     // 5. Warm Yellowish Turf
-      { name: 'Dry Straw', a: '#8c7a32', b: '#a38f3d' },       // 6. Dry Patchy Grass
-      { name: 'Autumn Dry', a: '#7d632b', b: '#947635' },      // 7. Dry Brownish Turf
-      { name: 'Olive Pitch', a: '#4d6b26', b: '#5d802f' },     // 8. Olive Turf
-      { name: 'Floodlight', a: '#176953', b: '#1e8066' },      // 9. Night Teal-Green
-      { name: 'Emerald Pro', a: '#257a3e', b: '#2f944d' }      // 10. Classic Pro Turf
+      { name: 'Fresh Green', a: '#488f21', b: '#57a62b' },
+      { name: 'Dark Turf', a: '#1b5e32', b: '#23753f' },
+      { name: 'Forest Green', a: '#144524', b: '#1b582f' },
+      { name: 'Yellowish Grass', a: '#6e8c23', b: '#82a32b' },
+      { name: 'Golden Lime', a: '#859624', b: '#9cb02c' },
+      { name: 'Dry Straw', a: '#8c7a32', b: '#a38f3d' },
+      { name: 'Autumn Dry', a: '#7d632b', b: '#947635' },
+      { name: 'Olive Pitch', a: '#4d6b26', b: '#5d802f' },
+      { name: 'Floodlight', a: '#176953', b: '#1e8066' },
+      { name: 'Emerald Pro', a: '#257a3e', b: '#2f944d' }
     ];
 
     const data = {
@@ -273,6 +297,100 @@
 
     let cur = { group: '', idx: 0, tempImg: '' };
 
+    function triggerLogoUpload(side) {
+      activeLogoSide = side;
+      document.getElementById('logoFileInput').value = '';
+      document.getElementById('logoFileInput').click();
+    }
+
+    function handleLogoFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        logos[activeLogoSide] = ev.target.result;
+        renderLogos();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderLogos() {
+      ['left', 'right'].forEach(side => {
+        const slot = document.getElementById(side === 'left' ? 'logoSlotLeft' : 'logoSlotRight');
+        if (logos[side]) {
+          slot.classList.remove('empty-logo', 'border-dashed', 'border-slate-600');
+          slot.classList.add('border-2', 'border-emerald-400', 'shadow-md');
+          slot.innerHTML = `<img src="${logos[side]}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+        } else {
+          slot.classList.add('empty-logo', 'border-dashed', 'border-slate-600');
+          slot.classList.remove('border-2', 'border-emerald-400', 'shadow-md');
+          slot.innerHTML = `<span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>`;
+        }
+      });
+    }
+
+    function updateMidPos(side, val) {
+      midOffset[side] = parseInt(val, 10);
+      const card = document.getElementById(side === 'top' ? 'topCenterMid' : 'botCenterMid');
+      if (card) {
+        card.style.transform = `translateY(${midOffset[side]}px)`;
+      }
+    }
+
+    function attachDragToCenterMid(el, side) {
+      if (!el) return;
+      let startY = 0;
+      let startOffset = 0;
+      let moved = false;
+
+      const onStart = (clientY) => {
+        startY = clientY;
+        startOffset = midOffset[side];
+        moved = false;
+      };
+
+      const onMove = (clientY) => {
+        const dy = clientY - startY;
+        if (Math.abs(dy) > 4) moved = true;
+        let next = startOffset + dy;
+        if (side === 'top') next = Math.max(0, Math.min(42, next));
+        if (side === 'bot') next = Math.max(-42, Math.min(0, next));
+        midOffset[side] = Math.round(next);
+        el.style.transform = `translateY(${midOffset[side]}px)`;
+        const slider = document.getElementById(side === 'top' ? 'topMidRange' : 'botMidRange');
+        if (slider) slider.value = midOffset[side];
+      };
+
+      el.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) onStart(e.touches[0].clientY);
+      }, { passive: true });
+
+      el.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1) {
+          onMove(e.touches[0].clientY);
+          if (moved) e.preventDefault();
+        }
+      }, { passive: false });
+
+      el.addEventListener('mousedown', (e) => {
+        onStart(e.clientY);
+        const mouseMove = (ev) => onMove(ev.clientY);
+        const mouseUp = () => {
+          window.removeEventListener('mousemove', mouseMove);
+          window.removeEventListener('mouseup', mouseUp);
+        };
+        window.addEventListener('mousemove', mouseMove);
+        window.addEventListener('mouseup', mouseUp);
+      });
+
+      el.addEventListener('click', (e) => {
+        if (moved) {
+          e.stopPropagation();
+          moved = false;
+        }
+      }, true);
+    }
+
     function renderPitchSwatches() {
       document.getElementById('pitchSwatches').innerHTML = pitchThemes.map((t, idx) => `
         <button onclick="setPitchTheme(${idx})" title="${t.name}"
@@ -296,19 +414,23 @@
     }
 
     function playerCard(p, group, idx, accentHex) {
+      const isCenterMid = (group === 'top' && idx === 2) || (group === 'bot' && idx === 3);
+      const cardId = isCenterMid ? (group === 'top' ? 'id="topCenterMid"' : 'id="botCenterMid"') : '';
+      const transformStyle = isCenterMid ? `transform:translateY(${midOffset[group]}px);` : '';
+
       const avatar = p.img
         ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;display:block;">`
-        : `<span style="display:block;width:100%;text-align:center;line-height:40px;font-size:12px;font-weight:800;color:#ffffff;">${initials(p.name)}</span>`;
+        : `<span style="display:block;width:100%;text-align:center;line-height:37px;font-size:12px;font-weight:800;color:#ffffff;">${initials(p.name)}</span>`;
       const star = p.star
         ? `<div style="position:absolute;top:-3px;right:-3px;width:15px;height:15px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:9px;font-weight:900;text-align:center;line-height:15px;box-shadow:0 1px 3px rgba(0,0,0,0.5);">★</div>`
         : '';
       return `
-        <div onclick="openModal('${group}', ${idx})" style="width:94px;text-align:center;cursor:pointer;">
-          <div style="position:relative;width:46px;height:46px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:2.5px solid ${accentHex};box-shadow:0 3px 6px rgba(0,0,0,0.45);">
-            <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;border:1.5px solid #ffffff;">${avatar}</div>
+        <div ${cardId} onclick="openModal('${group}', ${idx})" style="width:94px;text-align:center;cursor:pointer;position:relative;z-index:${isCenterMid ? 20 : 10};${transformStyle}">
+          <div style="position:relative;width:48px;height:48px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:4.5px solid ${accentHex};box-shadow:0 3px 6px rgba(0,0,0,0.5);">
+            <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;border:1px solid #ffffff;">${avatar}</div>
             ${star}
           </div>
-          <div class="name-pill" style="border-bottom:2.5px solid ${accentHex};">
+          <div class="name-pill" style="border-bottom:3px solid ${accentHex};">
             <span class="name-pill-text">${p.name}</span>
           </div>
         </div>`;
@@ -318,9 +440,9 @@
       const list = data[group];
       let html = list.map((p, i) => `
         <div onclick="openModal('${group}', ${i})" style="text-align:center;cursor:pointer;position:relative;">
-          <div style="position:relative;width:36px;height:36px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:2px solid ${accentHex};">
+          <div style="position:relative;width:38px;height:38px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:3.5px solid ${accentHex};">
             <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;">
-              ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:32px;font-size:10px;font-weight:700;color:#fff;">${initials(p.name)}</span>`}
+              ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:31px;font-size:10px;font-weight:700;color:#fff;">${initials(p.name)}</span>`}
             </div>
             ${p.star ? `<div style="position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:8px;font-weight:900;text-align:center;line-height:13px;">★</div>` : ''}
           </div>
@@ -371,6 +493,9 @@
           row.classList.add('justify-around');
         }
       });
+
+      attachDragToCenterMid(document.getElementById('topCenterMid'), 'top');
+      attachDragToCenterMid(document.getElementById('botCenterMid'), 'bot');
 
       renderSubs('subRed', 'redSubs', '#ef4444');
       renderSubs('subBlue', 'blueSubs', '#3b82f6');
@@ -449,7 +574,7 @@
     }
 
     function syncText() {
-      document.getElementById('outTitle').textContent = '⚽ ' + document.getElementById('inTitle').value;
+      document.getElementById('outTitle').textContent = document.getElementById('inTitle').value;
       document.getElementById('outSub').textContent = document.getElementById('inSub').value;
       document.getElementById('outTeamA').textContent = document.getElementById('inTeamA').value;
       document.getElementById('outTeamB').textContent = document.getElementById('inTeamB').value;
@@ -484,7 +609,7 @@
           useCORS: true,
           backgroundColor: '#0c1220',
           onclone: (clonedDoc) => {
-            clonedDoc.querySelectorAll('.add-sub-btn').forEach(el => el.remove());
+            clonedDoc.querySelectorAll('.add-sub-btn, .empty-logo').forEach(el => el.remove());
             clonedDoc.querySelectorAll('.name-pill-text').forEach(el => {
               el.style.position = 'relative';
               el.style.top = '-2.5px';
