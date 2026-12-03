@@ -36,17 +36,24 @@
       white-space: nowrap;
       padding: 0 4px;
     }
+    .swap-target-hover {
+      outline: 2.5px dashed #facc15 !important;
+      outline-offset: 2px;
+      border-radius: 10px;
+      background-color: rgba(250, 204, 21, 0.18);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center pb-12">
 
   <!-- Control Panel -->
   <div class="w-full max-w-md bg-slate-900 border-b border-slate-800 p-3 sticky top-0 z-30 shadow-xl">
-    <div class="flex items-center justify-between mb-2">
-      <span class="font-sports text-sm tracking-wider text-emerald-400">⚽ DIEGO POSTER STUDIO</span>
-      <div class="flex gap-1.5">
-        <button onclick="toggleForm()" class="px-2.5 py-1 rounded bg-slate-800 text-xs font-bold text-slate-300">Hide/Show</button>
-        <button onclick="downloadPoster()" id="dlBtn" class="px-3 py-1 rounded bg-emerald-500 text-slate-950 text-xs font-extrabold shadow">⬇ HD Poster</button>
+    <div class="flex items-center justify-between gap-1.5 mb-2">
+      <span class="font-sports text-sm tracking-wider text-emerald-400 truncate">⚽ DIEGO STUDIO</span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="toggleLock()" id="lockBtn" class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-xs font-extrabold shadow">🔓 Lock & Save</button>
+        <button onclick="toggleForm()" class="px-2 py-1 rounded bg-slate-800 text-xs font-bold text-slate-300">Hide/Show</button>
+        <button onclick="downloadPoster()" id="dlBtn" class="px-2.5 py-1 rounded bg-emerald-500 text-slate-950 text-xs font-extrabold shadow">⬇ HD</button>
       </div>
     </div>
 
@@ -54,40 +61,40 @@
       <div class="grid grid-cols-2 gap-2">
         <div>
           <label class="text-[10px] text-slate-400 font-bold">TURF NAME</label>
-          <input id="inTitle" type="text" value="DIEGO KUNNUMPURAM" oninput="syncText()" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 font-bold text-white">
+          <input id="inTitle" type="text" value="DIEGO KUNNUMPURAM" oninput="syncText()" class="lockable-input w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 font-bold text-white">
         </div>
         <div>
           <label class="text-[10px] text-slate-400 font-bold">DATE & TIME</label>
-          <input id="inSub" type="text" value="SATURDAY, 28 NOVEMBER 2026 • 6:20 AM" oninput="syncText()" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-white">
+          <input id="inSub" type="text" value="SATURDAY, 28 NOVEMBER 2026 • 6:20 AM" oninput="syncText()" class="lockable-input w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-white">
         </div>
       </div>
 
       <div class="grid grid-cols-4 gap-1.5">
-        <input id="inTeamA" type="text" value="BLUE" oninput="syncText()" class="bg-slate-950 border border-blue-800 rounded px-2 py-1 text-center font-bold text-blue-300">
-        <input id="inScoreA" type="number" value="0" oninput="syncText()" class="bg-slate-950 border border-slate-700 rounded px-1 py-1 text-center font-bold text-white">
-        <input id="inScoreB" type="number" value="2" oninput="syncText()" class="bg-slate-950 border border-slate-700 rounded px-1 py-1 text-center font-bold text-white">
-        <input id="inTeamB" type="text" value="RED" oninput="syncText()" class="bg-slate-950 border border-red-800 rounded px-2 py-1 text-center font-bold text-red-300">
+        <input id="inTeamA" type="text" value="BLUE" oninput="syncText()" class="lockable-input bg-slate-950 border border-blue-800 rounded px-2 py-1 text-center font-bold text-blue-300">
+        <input id="inScoreA" type="number" value="0" oninput="syncText()" class="lockable-input bg-slate-950 border border-slate-700 rounded px-1 py-1 text-center font-bold text-white">
+        <input id="inScoreB" type="number" value="2" oninput="syncText()" class="lockable-input bg-slate-950 border border-slate-700 rounded px-1 py-1 text-center font-bold text-white">
+        <input id="inTeamB" type="text" value="RED" oninput="syncText()" class="lockable-input bg-slate-950 border border-red-800 rounded px-2 py-1 text-center font-bold text-red-300">
       </div>
 
       <div class="flex items-center justify-between pt-1">
         <div class="flex gap-1">
-          <button onclick="setFormat(6)" id="btn6" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">6v6</button>
-          <button onclick="setFormat(7)" id="btn7" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold">7v7</button>
+          <button onclick="setFormat(6)" id="btn6" class="lockable-btn px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">6v6</button>
+          <button onclick="setFormat(7)" id="btn7" class="lockable-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold">7v7</button>
         </div>
         <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkSub" checked onchange="toggleExtras()" class="accent-emerald-500"> Subs</label>
         <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkMotm" checked onchange="toggleExtras()" class="accent-amber-500"> MOTM</label>
         <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chkPotm" checked onchange="toggleExtras()" class="accent-emerald-400"> POTM</label>
       </div>
 
-      <!-- Center Player Vertical Position Sliders (Also Draggable on Pitch) -->
+      <!-- Center Player Vertical Position Sliders -->
       <div class="pt-1 border-t border-slate-800/80 grid grid-cols-2 gap-2">
         <div class="flex items-center gap-1.5 bg-slate-950 px-2 py-1 rounded border border-red-900/60">
           <span class="text-[9.5px] font-bold text-red-400 shrink-0">RED MID:</span>
-          <input id="topMidRange" type="range" min="0" max="42" value="0" oninput="updateMidPos('top', this.value)" class="w-full accent-red-500 h-1.5">
+          <input id="topMidRange" type="range" min="0" max="42" value="0" oninput="updateMidPos('top', this.value)" class="lockable-input w-full accent-red-500 h-1.5">
         </div>
         <div class="flex items-center gap-1.5 bg-slate-950 px-2 py-1 rounded border border-blue-900/60">
           <span class="text-[9.5px] font-bold text-blue-400 shrink-0">BLUE MID:</span>
-          <input id="botMidRange" type="range" min="-42" max="0" value="0" oninput="updateMidPos('bot', this.value)" class="w-full accent-blue-500 h-1.5">
+          <input id="botMidRange" type="range" min="-42" max="0" value="0" oninput="updateMidPos('bot', this.value)" class="lockable-input w-full accent-blue-500 h-1.5">
         </div>
       </div>
 
@@ -101,7 +108,7 @@
 
   <!-- POSTER AREA -->
   <div id="posterArea" style="background-color:#0c1220;" class="w-full max-w-[440px] mt-3 p-2 shadow-2xl border border-slate-800">
-    <!-- Header with Left & Right Team Logo Slots (Football Icon Removed) -->
+    <!-- Header with Left & Right Team Logo Slots -->
     <div class="flex items-center justify-center gap-2.5 mb-2 pt-0.5 px-1">
       <div id="logoSlotLeft" onclick="triggerLogoUpload('left')" title="Upload Left Team Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
         <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
@@ -159,21 +166,29 @@
         </g>
       </svg>
 
+      <!-- Center Circle Team Logo Slot -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+        <div id="logoSlotCenter" onclick="triggerLogoUpload('center')" title="Upload Center Pitch Logo"
+          class="empty-logo pointer-events-auto w-16 h-16 rounded-full border border-dashed border-white/60 bg-black/20 flex items-center justify-center overflow-hidden cursor-pointer">
+          <span class="text-[8px] font-extrabold text-white/90 text-center leading-tight px-1">+CENTER LOGO</span>
+        </div>
+      </div>
+
       <!-- Teams -->
-      <div id="topTeamRows" class="relative z-10 space-y-1.5 mb-2.5"></div>
-      <div id="botTeamRows" class="relative z-10 space-y-1.5 mt-2.5"></div>
+      <div id="topTeamRows" class="relative z-20 space-y-1.5 mb-2.5"></div>
+      <div id="botTeamRows" class="relative z-20 space-y-1.5 mt-2.5"></div>
     </div>
 
-    <!-- Substitutes -->
+    <!-- Substitutes (Red Left-Aligned, Blue Right-Aligned) -->
     <div id="subSection" style="background-color:#0f172a;" class="mt-2 border border-slate-800 rounded-xl p-2.5">
       <div class="grid grid-cols-2 gap-2">
-        <div>
-          <p class="text-[10px] font-extrabold text-red-400 uppercase mb-1.5">RED SUBSTITUTES</p>
-          <div id="redSubs" class="flex flex-wrap items-center gap-2.5"></div>
+        <div class="text-left">
+          <p class="text-[10px] font-extrabold text-red-400 uppercase mb-1.5 text-left">RED SUBSTITUTES</p>
+          <div id="redSubs" class="flex flex-wrap items-center justify-start gap-2.5"></div>
         </div>
-        <div>
-          <p class="text-[10px] font-extrabold text-blue-400 uppercase mb-1.5">BLUE SUBSTITUTES</p>
-          <div id="blueSubs" class="flex flex-wrap items-center gap-2.5"></div>
+        <div class="text-right">
+          <p class="text-[10px] font-extrabold text-blue-400 uppercase mb-1.5 text-right">BLUE SUBSTITUTES</p>
+          <div id="blueSubs" class="flex flex-wrap items-center justify-end gap-2.5"></div>
         </div>
       </div>
     </div>
@@ -237,11 +252,13 @@
   </div>
 
   <script>
+    const STORAGE_KEY = 'DIEGO_LINEUP_STATE_V1';
+    let isLocked = false;
     let fmt = 6;
     let curPitchIdx = 0;
     let midOffset = { top: 0, bot: 0 };
     let activeLogoSide = 'left';
-    let logos = { left: '', right: '' };
+    let logos = { left: '', right: '', center: '' };
 
     const pitchThemes = [
       { name: 'Fresh Green', a: '#488f21', b: '#57a62b' },
@@ -256,7 +273,7 @@
       { name: 'Emerald Pro', a: '#257a3e', b: '#2f944d' }
     ];
 
-    const data = {
+    let data = {
       top: [
         { name: 'Sajid', img: '', star: false },
         { name: 'Noufal TC', img: '', star: false },
@@ -297,19 +314,96 @@
 
     let cur = { group: '', idx: 0, tempImg: '' };
 
+    function saveStateToStorage() {
+      try {
+        const state = {
+          isLocked,
+          fmt,
+          curPitchIdx,
+          midOffset,
+          logos,
+          data,
+          texts: {
+            title: document.getElementById('inTitle').value,
+            sub: document.getElementById('inSub').value,
+            teamA: document.getElementById('inTeamA').value,
+            scoreA: document.getElementById('inScoreA').value,
+            scoreB: document.getElementById('inScoreB').value,
+            teamB: document.getElementById('inTeamB').value
+          }
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Storage save skipped:', e);
+      }
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (typeof s.isLocked === 'boolean') isLocked = s.isLocked;
+        if (s.fmt) fmt = s.fmt;
+        if (typeof s.curPitchIdx === 'number') curPitchIdx = s.curPitchIdx;
+        if (s.midOffset) midOffset = s.midOffset;
+        if (s.logos) logos = Object.assign({ left: '', right: '', center: '' }, s.logos);
+        if (s.data) data = s.data;
+        if (s.texts) {
+          document.getElementById('inTitle').value = s.texts.title || 'DIEGO KUNNUMPURAM';
+          document.getElementById('inSub').value = s.texts.sub || '';
+          document.getElementById('inTeamA').value = s.texts.teamA || 'BLUE';
+          document.getElementById('inScoreA').value = s.texts.scoreA ?? '0';
+          document.getElementById('inScoreB').value = s.texts.scoreB ?? '2';
+          document.getElementById('inTeamB').value = s.texts.teamB || 'RED';
+        }
+        document.getElementById('topMidRange').value = midOffset.top || 0;
+        document.getElementById('botMidRange').value = midOffset.bot || 0;
+      } catch (e) {
+        console.warn('Storage load skipped:', e);
+      }
+    }
+
+    function toggleLock() {
+      isLocked = !isLocked;
+      applyLockUI();
+      saveStateToStorage();
+    }
+
+    function applyLockUI() {
+      const btn = document.getElementById('lockBtn');
+      if (isLocked) {
+        btn.textContent = '🔒 Locked';
+        btn.className = 'px-2.5 py-1 rounded bg-rose-600 text-white text-xs font-extrabold shadow';
+      } else {
+        btn.textContent = '🔓 Lock & Save';
+        btn.className = 'px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-xs font-extrabold shadow';
+      }
+      document.querySelectorAll('.lockable-input').forEach(el => el.disabled = isLocked);
+      document.querySelectorAll('.lockable-btn').forEach(el => {
+        el.disabled = isLocked;
+        el.style.opacity = isLocked ? '0.6' : '1';
+      });
+      renderLogos();
+      render();
+    }
+
     function triggerLogoUpload(side) {
+      if (isLocked) return;
       activeLogoSide = side;
       document.getElementById('logoFileInput').value = '';
       document.getElementById('logoFileInput').click();
     }
 
     function handleLogoFile(e) {
+      if (isLocked) return;
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
         logos[activeLogoSide] = ev.target.result;
         renderLogos();
+        saveStateToStorage();
       };
       reader.readAsDataURL(file);
     }
@@ -327,69 +421,119 @@
           slot.innerHTML = `<span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>`;
         }
       });
+
+      const centerSlot = document.getElementById('logoSlotCenter');
+      if (logos.center) {
+        centerSlot.classList.remove('empty-logo', 'border', 'border-dashed', 'border-white/60', 'bg-black/20');
+        centerSlot.innerHTML = `<img src="${logos.center}" style="width:100%;height:100%;object-fit:contain;opacity:0.75;display:block;">`;
+      } else {
+        centerSlot.classList.add('empty-logo', 'border', 'border-dashed', 'border-white/60', 'bg-black/20');
+        centerSlot.innerHTML = `<span class="text-[8px] font-extrabold text-white/90 text-center leading-tight px-1">+CENTER LOGO</span>`;
+      }
     }
 
     function updateMidPos(side, val) {
+      if (isLocked) return;
       midOffset[side] = parseInt(val, 10);
       const card = document.getElementById(side === 'top' ? 'topCenterMid' : 'botCenterMid');
       if (card) {
         card.style.transform = `translateY(${midOffset[side]}px)`;
       }
+      saveStateToStorage();
     }
 
-    function attachDragToCenterMid(el, side) {
-      if (!el) return;
-      let startY = 0;
-      let startOffset = 0;
-      let moved = false;
+    // Drag & Drop Swap between any two players (Name + Photo together)
+    let dragSrc = null;
+    let dragGhost = null;
+    let currentHoverCard = null;
+    let didDragMove = false;
 
-      const onStart = (clientY) => {
-        startY = clientY;
-        startOffset = midOffset[side];
-        moved = false;
-      };
+    function swapPlayers(a, b) {
+      if (!a || !b) return;
+      if (a.group === b.group && a.idx === b.idx) return;
+      const itemA = data[a.group][a.idx];
+      const itemB = data[b.group][b.idx];
+      data[a.group][a.idx] = { name: itemB.name, img: itemB.img, star: itemB.star };
+      data[b.group][b.idx] = { name: itemA.name, img: itemA.img, star: itemA.star };
+      saveStateToStorage();
+      render();
+    }
 
-      const onMove = (clientY) => {
-        const dy = clientY - startY;
-        if (Math.abs(dy) > 4) moved = true;
-        let next = startOffset + dy;
-        if (side === 'top') next = Math.max(0, Math.min(42, next));
-        if (side === 'bot') next = Math.max(-42, Math.min(0, next));
-        midOffset[side] = Math.round(next);
-        el.style.transform = `translateY(${midOffset[side]}px)`;
-        const slider = document.getElementById(side === 'top' ? 'topMidRange' : 'botMidRange');
-        if (slider) slider.value = midOffset[side];
-      };
+    function setupPlayerDragAndTap() {
+      document.querySelectorAll('.player-slot').forEach(card => {
+        const group = card.dataset.group;
+        const idx = parseInt(card.dataset.idx, 10);
 
-      el.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) onStart(e.touches[0].clientY);
-      }, { passive: true });
+        card.addEventListener('pointerdown', (e) => {
+          if (isLocked) return;
+          if (e.button !== undefined && e.button !== 0) return;
+          dragSrc = { group, idx, el: card, startX: e.clientX, startY: e.clientY };
+          didDragMove = false;
+        });
 
-      el.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 1) {
-          onMove(e.touches[0].clientY);
-          if (moved) e.preventDefault();
-        }
-      }, { passive: false });
-
-      el.addEventListener('mousedown', (e) => {
-        onStart(e.clientY);
-        const mouseMove = (ev) => onMove(ev.clientY);
-        const mouseUp = () => {
-          window.removeEventListener('mousemove', mouseMove);
-          window.removeEventListener('mouseup', mouseUp);
-        };
-        window.addEventListener('mousemove', mouseMove);
-        window.addEventListener('mouseup', mouseUp);
+        card.addEventListener('click', () => {
+          if (isLocked || didDragMove) {
+            didDragMove = false;
+            return;
+          }
+          openModal(group, idx);
+        });
       });
-
-      el.addEventListener('click', (e) => {
-        if (moved) {
-          e.stopPropagation();
-          moved = false;
-        }
-      }, true);
     }
+
+    window.addEventListener('pointermove', (e) => {
+      if (!dragSrc || isLocked) return;
+      const dx = e.clientX - dragSrc.startX;
+      const dy = e.clientY - dragSrc.startY;
+      if (!didDragMove && Math.hypot(dx, dy) > 8) {
+        didDragMove = true;
+        dragSrc.el.style.opacity = '0.4';
+        dragGhost = dragSrc.el.cloneNode(true);
+        dragGhost.style.position = 'fixed';
+        dragGhost.style.pointerEvents = 'none';
+        dragGhost.style.zIndex = '9999';
+        dragGhost.style.transform = 'scale(1.08)';
+        dragGhost.style.opacity = '0.95';
+        document.body.appendChild(dragGhost);
+      }
+      if (didDragMove && dragGhost) {
+        e.preventDefault();
+        dragGhost.style.left = (e.clientX - 47) + 'px';
+        dragGhost.style.top = (e.clientY - 35) + 'px';
+
+        const under = document.elementFromPoint(e.clientX, e.clientY);
+        const targetCard = under ? under.closest('.player-slot') : null;
+        if (currentHoverCard && currentHoverCard !== targetCard) {
+          currentHoverCard.classList.remove('swap-target-hover');
+        }
+        if (targetCard && targetCard !== dragSrc.el) {
+          targetCard.classList.add('swap-target-hover');
+          currentHoverCard = targetCard;
+        } else {
+          currentHoverCard = null;
+        }
+      }
+    }, { passive: false });
+
+    window.addEventListener('pointerup', () => {
+      if (!dragSrc) return;
+      if (dragSrc.el) dragSrc.el.style.opacity = '1';
+      if (dragGhost) {
+        dragGhost.remove();
+        dragGhost = null;
+      }
+      if (currentHoverCard) {
+        currentHoverCard.classList.remove('swap-target-hover');
+        const target = {
+          group: currentHoverCard.dataset.group,
+          idx: parseInt(currentHoverCard.dataset.idx, 10)
+        };
+        currentHoverCard = null;
+        swapPlayers(dragSrc, target);
+      }
+      dragSrc = null;
+      setTimeout(() => { didDragMove = false; }, 50);
+    });
 
     function renderPitchSwatches() {
       document.getElementById('pitchSwatches').innerHTML = pitchThemes.map((t, idx) => `
@@ -400,13 +544,15 @@
       `).join('');
     }
 
-    function setPitchTheme(idx) {
+    function setPitchTheme(idx, skipSave) {
+      if (isLocked && !skipSave) return;
       curPitchIdx = idx;
-      const t = pitchThemes[idx];
+      const t = pitchThemes[idx] || pitchThemes[0];
       document.getElementById('pitchBox').style.backgroundColor = t.a;
       document.querySelectorAll('.stripe-a').forEach(el => el.style.backgroundColor = t.a);
       document.querySelectorAll('.stripe-b').forEach(el => el.style.backgroundColor = t.b);
       renderPitchSwatches();
+      if (!skipSave) saveStateToStorage();
     }
 
     function initials(n) {
@@ -419,13 +565,13 @@
       const transformStyle = isCenterMid ? `transform:translateY(${midOffset[group]}px);` : '';
 
       const avatar = p.img
-        ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;display:block;">`
-        : `<span style="display:block;width:100%;text-align:center;line-height:37px;font-size:12px;font-weight:800;color:#ffffff;">${initials(p.name)}</span>`;
+        ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;">`
+        : `<span style="display:block;width:100%;text-align:center;line-height:37px;font-size:12px;font-weight:800;color:#ffffff;pointer-events:none;">${initials(p.name)}</span>`;
       const star = p.star
-        ? `<div style="position:absolute;top:-3px;right:-3px;width:15px;height:15px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:9px;font-weight:900;text-align:center;line-height:15px;box-shadow:0 1px 3px rgba(0,0,0,0.5);">★</div>`
+        ? `<div style="position:absolute;top:-3px;right:-3px;width:15px;height:15px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:9px;font-weight:900;text-align:center;line-height:15px;box-shadow:0 1px 3px rgba(0,0,0,0.5);pointer-events:none;">★</div>`
         : '';
       return `
-        <div ${cardId} onclick="openModal('${group}', ${idx})" style="width:94px;text-align:center;cursor:pointer;position:relative;z-index:${isCenterMid ? 20 : 10};${transformStyle}">
+        <div ${cardId} data-group="${group}" data-idx="${idx}" class="player-slot" style="width:94px;text-align:center;cursor:${isLocked ? 'default' : 'grab'};touch-action:${isLocked ? 'auto' : 'none'};position:relative;z-index:${isCenterMid ? 20 : 10};${transformStyle}">
           <div style="position:relative;width:48px;height:48px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:4.5px solid ${accentHex};box-shadow:0 3px 6px rgba(0,0,0,0.5);">
             <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;border:1px solid #ffffff;">${avatar}</div>
             ${star}
@@ -439,18 +585,18 @@
     function renderSubs(group, containerId, accentHex) {
       const list = data[group];
       let html = list.map((p, i) => `
-        <div onclick="openModal('${group}', ${i})" style="text-align:center;cursor:pointer;position:relative;">
+        <div data-group="${group}" data-idx="${i}" class="player-slot" style="text-align:center;cursor:${isLocked ? 'default' : 'grab'};touch-action:${isLocked ? 'auto' : 'none'};position:relative;">
           <div style="position:relative;width:38px;height:38px;margin:0 auto;border-radius:9999px;background-color:#1e293b;border:3.5px solid ${accentHex};">
             <div style="width:100%;height:100%;border-radius:9999px;overflow:hidden;">
-              ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="display:block;line-height:31px;font-size:10px;font-weight:700;color:#fff;">${initials(p.name)}</span>`}
+              ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">` : `<span style="display:block;line-height:31px;font-size:10px;font-weight:700;color:#fff;pointer-events:none;">${initials(p.name)}</span>`}
             </div>
-            ${p.star ? `<div style="position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:8px;font-weight:900;text-align:center;line-height:13px;">★</div>` : ''}
+            ${p.star ? `<div style="position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:9999px;background-color:#facc15;color:#090d16;font-size:8px;font-weight:900;text-align:center;line-height:13px;pointer-events:none;">★</div>` : ''}
           </div>
           <span style="display:block;font-size:9.5px;font-weight:700;color:#e2e8f0;margin-top:2px;">${p.name}</span>
         </div>
       `).join('');
 
-      if (list.length < 3) {
+      if (list.length < 3 && !isLocked) {
         html += `
           <button data-html2canvas-ignore="true" onclick="addSub('${group}')" class="add-sub-btn w-8 h-8 rounded-full border border-dashed border-slate-600 text-slate-400 text-xs font-bold flex items-center justify-center hover:border-emerald-400 hover:text-emerald-400" title="Add Sub">+</button>
         `;
@@ -459,15 +605,18 @@
     }
 
     function addSub(group) {
-      if (data[group].length >= 3) return;
+      if (isLocked || data[group].length >= 3) return;
       data[group].push({ name: 'Sub ' + (data[group].length + 1), img: '', star: false });
+      saveStateToStorage();
       render();
     }
 
     function removeCurrentSub() {
+      if (isLocked) return;
       if (cur.group === 'subRed' || cur.group === 'subBlue') {
         data[cur.group].splice(cur.idx, 1);
         closeModal();
+        saveStateToStorage();
         render();
       }
     }
@@ -493,9 +642,6 @@
           row.classList.add('justify-around');
         }
       });
-
-      attachDragToCenterMid(document.getElementById('topCenterMid'), 'top');
-      attachDragToCenterMid(document.getElementById('botCenterMid'), 'bot');
 
       renderSubs('subRed', 'redSubs', '#ef4444');
       renderSubs('subBlue', 'blueSubs', '#3b82f6');
@@ -525,9 +671,12 @@
           <span class="potm-name block text-[10px] font-bold text-white mt-1 truncate">${p.name}</span>
         </div>`;
       }).join('');
+
+      setupPlayerDragAndTap();
     }
 
     function openModal(group, idx) {
+      if (isLocked) return;
       cur = { group, idx, tempImg: data[group][idx].img };
       const p = data[group][idx];
       document.getElementById('mName').value = p.name;
@@ -560,11 +709,13 @@
     }
 
     function saveModal() {
+      if (isLocked) return;
       const p = data[cur.group][cur.idx];
       p.name = document.getElementById('mName').value || 'Player';
       p.star = document.getElementById('mStar').checked;
       p.img = cur.tempImg;
       closeModal();
+      saveStateToStorage();
       render();
     }
 
@@ -573,19 +724,22 @@
       document.getElementById('editModal').classList.remove('flex');
     }
 
-    function syncText() {
+    function syncText(skipSave) {
       document.getElementById('outTitle').textContent = document.getElementById('inTitle').value;
       document.getElementById('outSub').textContent = document.getElementById('inSub').value;
       document.getElementById('outTeamA').textContent = document.getElementById('inTeamA').value;
       document.getElementById('outTeamB').textContent = document.getElementById('inTeamB').value;
       document.getElementById('outScoreA').textContent = document.getElementById('inScoreA').value;
       document.getElementById('outScoreB').textContent = document.getElementById('inScoreB').value;
+      if (!skipSave) saveStateToStorage();
     }
 
-    function setFormat(n) {
+    function setFormat(n, skipSave) {
+      if (isLocked && !skipSave) return;
       fmt = n;
-      document.getElementById('btn6').className = n === 6 ? 'px-2.5 py-1 rounded bg-emerald-600 text-white font-bold' : 'px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold';
-      document.getElementById('btn7').className = n === 7 ? 'px-2.5 py-1 rounded bg-emerald-600 text-white font-bold' : 'px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold';
+      document.getElementById('btn6').className = n === 6 ? 'lockable-btn px-2.5 py-1 rounded bg-emerald-600 text-white font-bold' : 'lockable-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold';
+      document.getElementById('btn7').className = n === 7 ? 'lockable-btn px-2.5 py-1 rounded bg-emerald-600 text-white font-bold' : 'lockable-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold';
+      if (!skipSave) saveStateToStorage();
       render();
     }
 
@@ -631,11 +785,14 @@
       } catch (err) {
         alert('Error: ' + err.message);
       }
-      btn.textContent = '⬇ HD Poster';
+      btn.textContent = '⬇ HD';
     }
 
-    renderPitchSwatches();
-    render();
+    loadStateFromStorage();
+    syncText(true);
+    setPitchTheme(curPitchIdx, true);
+    setFormat(fmt, true);
+    applyLockUI();
   </script>
 </body>
 </html>
