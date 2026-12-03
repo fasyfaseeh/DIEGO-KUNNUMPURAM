@@ -60,12 +60,12 @@
     <div id="controlForm" class="space-y-2 text-xs">
       <div class="grid grid-cols-2 gap-2">
         <div>
-          <label class="text-[10px] text-slate-400 font-bold">TURF NAME</label>
-          <input id="inTitle" type="text" value="DIEGO KUNNUMPURAM" oninput="syncText()" class="lockable-input w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 font-bold text-white">
+          <label class="text-[10px] text-slate-400 font-bold">TURF / CLUB NAME</label>
+          <input id="inTitle" type="text" value="REAL PLAYERS KUNNUMPURAM" oninput="syncText()" class="lockable-input w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 font-bold text-white">
         </div>
         <div>
           <label class="text-[10px] text-slate-400 font-bold">DATE & TIME</label>
-          <input id="inSub" type="text" value="SATURDAY, 28 NOVEMBER 2026 • 6:20 AM" oninput="syncText()" class="lockable-input w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-white">
+          <input id="inSub" type="text" value="DIEGO TURF, WEDNESDAY, 02-12-2026 • 6:20 AM" oninput="syncText()" class="lockable-input w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-white">
         </div>
       </div>
 
@@ -108,9 +108,9 @@
 
   <!-- POSTER AREA -->
   <div id="posterArea" style="background-color:#0c1220;" class="w-full max-w-[440px] mt-3 p-2 shadow-2xl border border-slate-800">
-    <!-- Header with Left & Right Team Logo Slots + Direct Delete Buttons -->
-    <div class="flex items-center justify-center gap-2.5 mb-2 pt-0.5 px-1">
-      <div class="relative shrink-0">
+    <!-- Header with Single-Line Auto-Fit Title + Left & Right Team Logos -->
+    <div class="flex items-center justify-center gap-2 mb-2 pt-0.5 px-1">
+      <div id="logoWrapLeft" class="relative shrink-0">
         <div id="logoSlotLeft" onclick="onLogoSlotClick('left')" title="Upload / Change Left Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer">
           <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
         </div>
@@ -119,11 +119,11 @@
       </div>
 
       <div style="text-align:center;" class="min-w-0">
-        <h1 id="outTitle" class="font-sports text-2xl font-bold tracking-wide text-white uppercase leading-tight">DIEGO KUNNUMPURAM</h1>
-        <p id="outSub" class="text-[10.5px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">SATURDAY, 28 NOVEMBER 2026 • 6:20 AM</p>
+        <h1 id="outTitle" style="font-size:18px;white-space:nowrap;" class="font-sports font-bold tracking-wide text-white uppercase leading-tight">REAL PLAYERS KUNNUMPURAM</h1>
+        <p id="outSub" style="white-space:nowrap;" class="text-[9.5px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">DIEGO TURF, WEDNESDAY, 02-12-2026 • 6:20 AM</p>
       </div>
 
-      <div class="relative shrink-0">
+      <div id="logoWrapRight" class="relative shrink-0">
         <div id="logoSlotRight" onclick="onLogoSlotClick('right')" title="Upload / Change Right Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer">
           <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
         </div>
@@ -219,7 +219,7 @@
       </div>
     </div>
 
-    <!-- Player of the Month (Fixed bottom text clipping) -->
+    <!-- Player of the Month -->
     <div id="potmSection" style="background-color:#0f172a;" class="mt-2 rounded-xl p-2 border border-slate-800 shadow">
       <p class="text-[9.5px] font-extrabold text-emerald-400 uppercase tracking-wider text-center mb-1.5">🏆 PLAYER OF THE MONTH</p>
       <div id="potmGrid" class="grid grid-cols-3 gap-2"></div>
@@ -365,7 +365,7 @@
         if (s.logos) logos = Object.assign({ left: '', right: '', center: '' }, s.logos);
         if (s.data) data = s.data;
         if (s.texts) {
-          document.getElementById('inTitle').value = s.texts.title || 'DIEGO KUNNUMPURAM';
+          document.getElementById('inTitle').value = s.texts.title || 'REAL PLAYERS KUNNUMPURAM';
           document.getElementById('inSub').value = s.texts.sub || '';
           document.getElementById('inTeamA').value = s.texts.teamA || 'BLUE';
           document.getElementById('inScoreA').value = s.texts.scoreA ?? '0';
@@ -415,6 +415,7 @@
       if (isLocked) return;
       logos[side] = '';
       renderLogos();
+      fitHeaderTitle();
       saveStateToStorage();
     }
 
@@ -426,6 +427,7 @@
       reader.onload = ev => {
         logos[activeLogoSide] = ev.target.result;
         renderLogos();
+        fitHeaderTitle();
         saveStateToStorage();
       };
       reader.readAsDataURL(file);
@@ -473,6 +475,21 @@
         delCenterBtn.classList.add('hidden');
         delCenterBtn.classList.remove('flex');
       }
+    }
+
+    function fitHeaderTitle() {
+      const titleEl = document.getElementById('outTitle');
+      const subEl = document.getElementById('outSub');
+      const len = titleEl.textContent.trim().length;
+      if (len >= 22) {
+        titleEl.style.fontSize = '16.5px';
+      } else if (len >= 18) {
+        titleEl.style.fontSize = '19px';
+      } else {
+        titleEl.style.fontSize = '23px';
+      }
+      const subLen = subEl.textContent.trim().length;
+      subEl.style.fontSize = subLen >= 36 ? '9px' : '10px';
     }
 
     function updateMidPos(side, val) {
@@ -774,6 +791,7 @@
       document.getElementById('outTeamB').textContent = document.getElementById('inTeamB').value;
       document.getElementById('outScoreA').textContent = document.getElementById('inScoreA').value;
       document.getElementById('outScoreB').textContent = document.getElementById('inScoreB').value;
+      fitHeaderTitle();
       if (!skipSave) saveStateToStorage();
     }
 
