@@ -110,14 +110,14 @@
   <div id="posterArea" style="background-color:#0c1220;" class="w-full max-w-[440px] mt-3 p-2 shadow-2xl border border-slate-800">
     <!-- Header with Left & Right Team Logo Slots -->
     <div class="flex items-center justify-center gap-2.5 mb-2 pt-0.5 px-1">
-      <div id="logoSlotLeft" onclick="triggerLogoUpload('left')" title="Upload Left Team Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
+      <div id="logoSlotLeft" onclick="onLogoSlotClick('left')" title="Manage Left Team Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
         <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
       </div>
       <div style="text-align:center;" class="min-w-0">
         <h1 id="outTitle" class="font-sports text-2xl font-bold tracking-wide text-white uppercase leading-tight">DIEGO KUNNUMPURAM</h1>
         <p id="outSub" class="text-[10.5px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">SATURDAY, 28 NOVEMBER 2026 • 6:20 AM</p>
       </div>
-      <div id="logoSlotRight" onclick="triggerLogoUpload('right')" title="Upload Right Team Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
+      <div id="logoSlotRight" onclick="onLogoSlotClick('right')" title="Manage Right Team Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
         <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
       </div>
       <input id="logoFileInput" type="file" accept="image/*" class="hidden" onchange="handleLogoFile(event)">
@@ -168,7 +168,7 @@
 
       <!-- Center Circle Team Logo Slot -->
       <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-        <div id="logoSlotCenter" onclick="triggerLogoUpload('center')" title="Upload Center Pitch Logo"
+        <div id="logoSlotCenter" onclick="onLogoSlotClick('center')" title="Manage Center Pitch Logo"
           class="empty-logo pointer-events-auto w-16 h-16 rounded-full border border-dashed border-white/60 bg-black/20 flex items-center justify-center overflow-hidden cursor-pointer">
           <span class="text-[8px] font-extrabold text-white/90 text-center leading-tight px-1">+CENTER LOGO</span>
         </div>
@@ -208,6 +208,21 @@
     <div id="potmSection" style="background-color:#0f172a;" class="mt-2 rounded-xl p-2 border border-slate-800 shadow">
       <p class="text-[9.5px] font-extrabold text-emerald-400 uppercase tracking-wider text-center mb-1.5">🏆 PLAYER OF THE MONTH</p>
       <div id="potmGrid" class="grid grid-cols-3 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Logo Options Modal (Upload / Remove) -->
+  <div id="logoModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xs p-4 space-y-3 text-center">
+      <div class="flex justify-between items-center">
+        <h3 id="logoModalTitle" class="font-sports text-base font-bold text-white uppercase">TEAM LOGO</h3>
+        <button onclick="closeLogoModal()" class="text-slate-400 text-lg font-bold">✕</button>
+      </div>
+      <div id="logoModalPreview" class="w-20 h-20 mx-auto rounded-full bg-slate-800 border-2 border-emerald-400 overflow-hidden flex items-center justify-center"></div>
+      <div class="space-y-2 pt-1">
+        <button onclick="triggerLogoFileSelect()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">📷 Change / Upload Logo</button>
+        <button onclick="removeCurrentLogo()" class="w-full py-2 rounded-xl bg-rose-950/90 border border-rose-700 text-rose-300 font-bold text-xs">🗑 Remove Logo</button>
+      </div>
     </div>
   </div>
 
@@ -388,11 +403,37 @@
       render();
     }
 
-    function triggerLogoUpload(side) {
+    function onLogoSlotClick(side) {
       if (isLocked) return;
       activeLogoSide = side;
+      if (logos[side]) {
+        const titles = { left: 'LEFT TEAM LOGO', right: 'RIGHT TEAM LOGO', center: 'CENTER PITCH LOGO' };
+        document.getElementById('logoModalTitle').textContent = titles[side];
+        document.getElementById('logoModalPreview').innerHTML = `<img src="${logos[side]}" class="w-full h-full object-contain">`;
+        document.getElementById('logoModal').classList.remove('hidden');
+        document.getElementById('logoModal').classList.add('flex');
+      } else {
+        triggerLogoFileSelect();
+      }
+    }
+
+    function closeLogoModal() {
+      document.getElementById('logoModal').classList.add('hidden');
+      document.getElementById('logoModal').classList.remove('flex');
+    }
+
+    function triggerLogoFileSelect() {
+      closeLogoModal();
       document.getElementById('logoFileInput').value = '';
       document.getElementById('logoFileInput').click();
+    }
+
+    function removeCurrentLogo() {
+      if (isLocked) return;
+      logos[activeLogoSide] = '';
+      closeLogoModal();
+      renderLogos();
+      saveStateToStorage();
     }
 
     function handleLogoFile(e) {
