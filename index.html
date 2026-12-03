@@ -108,18 +108,29 @@
 
   <!-- POSTER AREA -->
   <div id="posterArea" style="background-color:#0c1220;" class="w-full max-w-[440px] mt-3 p-2 shadow-2xl border border-slate-800">
-    <!-- Header with Left & Right Team Logo Slots -->
+    <!-- Header with Left & Right Team Logo Slots + Direct Delete Buttons -->
     <div class="flex items-center justify-center gap-2.5 mb-2 pt-0.5 px-1">
-      <div id="logoSlotLeft" onclick="onLogoSlotClick('left')" title="Manage Left Team Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
-        <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
+      <div class="relative shrink-0">
+        <div id="logoSlotLeft" onclick="onLogoSlotClick('left')" title="Upload / Change Left Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer">
+          <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
+        </div>
+        <button id="delLogoLeft" data-html2canvas-ignore="true" onclick="deleteLogoDirect(event, 'left')" title="Delete Left Logo"
+          class="del-logo-btn hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-black items-center justify-center shadow border border-white z-30">✕</button>
       </div>
+
       <div style="text-align:center;" class="min-w-0">
         <h1 id="outTitle" class="font-sports text-2xl font-bold tracking-wide text-white uppercase leading-tight">DIEGO KUNNUMPURAM</h1>
         <p id="outSub" class="text-[10.5px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">SATURDAY, 28 NOVEMBER 2026 • 6:20 AM</p>
       </div>
-      <div id="logoSlotRight" onclick="onLogoSlotClick('right')" title="Manage Right Team Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
-        <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
+
+      <div class="relative shrink-0">
+        <div id="logoSlotRight" onclick="onLogoSlotClick('right')" title="Upload / Change Right Logo" class="logo-slot empty-logo w-9 h-9 rounded-full bg-slate-900 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden cursor-pointer">
+          <span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>
+        </div>
+        <button id="delLogoRight" data-html2canvas-ignore="true" onclick="deleteLogoDirect(event, 'right')" title="Delete Right Logo"
+          class="del-logo-btn hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-black items-center justify-center shadow border border-white z-30">✕</button>
       </div>
+
       <input id="logoFileInput" type="file" accept="image/*" class="hidden" onchange="handleLogoFile(event)">
     </div>
 
@@ -166,11 +177,15 @@
         </g>
       </svg>
 
-      <!-- Center Circle Team Logo Slot -->
-      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-        <div id="logoSlotCenter" onclick="onLogoSlotClick('center')" title="Manage Center Pitch Logo"
-          class="empty-logo pointer-events-auto w-16 h-16 rounded-full border border-dashed border-white/60 bg-black/20 flex items-center justify-center overflow-hidden cursor-pointer">
-          <span class="text-[8px] font-extrabold text-white/90 text-center leading-tight px-1">+CENTER LOGO</span>
+      <!-- Center Circle Team Logo Slot + Direct Delete Button -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-25">
+        <div class="relative pointer-events-auto">
+          <div id="logoSlotCenter" onclick="onLogoSlotClick('center')" title="Upload / Change Center Pitch Logo"
+            class="empty-logo w-16 h-16 rounded-full border border-dashed border-white/60 bg-black/20 flex items-center justify-center overflow-hidden cursor-pointer">
+            <span class="text-[8px] font-extrabold text-white/90 text-center leading-tight px-1">+CENTER LOGO</span>
+          </div>
+          <button id="delLogoCenter" data-html2canvas-ignore="true" onclick="deleteLogoDirect(event, 'center')" title="Delete Center Logo"
+            class="del-logo-btn hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-black items-center justify-center shadow-lg border border-white z-30">✕</button>
         </div>
       </div>
 
@@ -208,21 +223,6 @@
     <div id="potmSection" style="background-color:#0f172a;" class="mt-2 rounded-xl p-2 border border-slate-800 shadow">
       <p class="text-[9.5px] font-extrabold text-emerald-400 uppercase tracking-wider text-center mb-1.5">🏆 PLAYER OF THE MONTH</p>
       <div id="potmGrid" class="grid grid-cols-3 gap-2"></div>
-    </div>
-  </div>
-
-  <!-- Logo Options Modal (Upload / Remove) -->
-  <div id="logoModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xs p-4 space-y-3 text-center">
-      <div class="flex justify-between items-center">
-        <h3 id="logoModalTitle" class="font-sports text-base font-bold text-white uppercase">TEAM LOGO</h3>
-        <button onclick="closeLogoModal()" class="text-slate-400 text-lg font-bold">✕</button>
-      </div>
-      <div id="logoModalPreview" class="w-20 h-20 mx-auto rounded-full bg-slate-800 border-2 border-emerald-400 overflow-hidden flex items-center justify-center"></div>
-      <div class="space-y-2 pt-1">
-        <button onclick="triggerLogoFileSelect()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">📷 Change / Upload Logo</button>
-        <button onclick="removeCurrentLogo()" class="w-full py-2 rounded-xl bg-rose-950/90 border border-rose-700 text-rose-300 font-bold text-xs">🗑 Remove Logo</button>
-      </div>
     </div>
   </div>
 
@@ -406,32 +406,14 @@
     function onLogoSlotClick(side) {
       if (isLocked) return;
       activeLogoSide = side;
-      if (logos[side]) {
-        const titles = { left: 'LEFT TEAM LOGO', right: 'RIGHT TEAM LOGO', center: 'CENTER PITCH LOGO' };
-        document.getElementById('logoModalTitle').textContent = titles[side];
-        document.getElementById('logoModalPreview').innerHTML = `<img src="${logos[side]}" class="w-full h-full object-contain">`;
-        document.getElementById('logoModal').classList.remove('hidden');
-        document.getElementById('logoModal').classList.add('flex');
-      } else {
-        triggerLogoFileSelect();
-      }
-    }
-
-    function closeLogoModal() {
-      document.getElementById('logoModal').classList.add('hidden');
-      document.getElementById('logoModal').classList.remove('flex');
-    }
-
-    function triggerLogoFileSelect() {
-      closeLogoModal();
       document.getElementById('logoFileInput').value = '';
       document.getElementById('logoFileInput').click();
     }
 
-    function removeCurrentLogo() {
+    function deleteLogoDirect(e, side) {
+      e.stopPropagation();
       if (isLocked) return;
-      logos[activeLogoSide] = '';
-      closeLogoModal();
+      logos[side] = '';
       renderLogos();
       saveStateToStorage();
     }
@@ -452,24 +434,44 @@
     function renderLogos() {
       ['left', 'right'].forEach(side => {
         const slot = document.getElementById(side === 'left' ? 'logoSlotLeft' : 'logoSlotRight');
+        const delBtn = document.getElementById(side === 'left' ? 'delLogoLeft' : 'delLogoRight');
         if (logos[side]) {
           slot.classList.remove('empty-logo', 'border-dashed', 'border-slate-600');
           slot.classList.add('border-2', 'border-emerald-400', 'shadow-md');
           slot.innerHTML = `<img src="${logos[side]}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+          if (!isLocked) {
+            delBtn.classList.remove('hidden');
+            delBtn.classList.add('flex');
+          } else {
+            delBtn.classList.add('hidden');
+            delBtn.classList.remove('flex');
+          }
         } else {
           slot.classList.add('empty-logo', 'border-dashed', 'border-slate-600');
           slot.classList.remove('border-2', 'border-emerald-400', 'shadow-md');
           slot.innerHTML = `<span class="text-[8px] font-bold text-slate-400 text-center leading-tight">+LOGO</span>`;
+          delBtn.classList.add('hidden');
+          delBtn.classList.remove('flex');
         }
       });
 
       const centerSlot = document.getElementById('logoSlotCenter');
+      const delCenterBtn = document.getElementById('delLogoCenter');
       if (logos.center) {
         centerSlot.classList.remove('empty-logo', 'border', 'border-dashed', 'border-white/60', 'bg-black/20');
         centerSlot.innerHTML = `<img src="${logos.center}" style="width:100%;height:100%;object-fit:contain;opacity:0.75;display:block;">`;
+        if (!isLocked) {
+          delCenterBtn.classList.remove('hidden');
+          delCenterBtn.classList.add('flex');
+        } else {
+          delCenterBtn.classList.add('hidden');
+          delCenterBtn.classList.remove('flex');
+        }
       } else {
         centerSlot.classList.add('empty-logo', 'border', 'border-dashed', 'border-white/60', 'bg-black/20');
         centerSlot.innerHTML = `<span class="text-[8px] font-extrabold text-white/90 text-center leading-tight px-1">+CENTER LOGO</span>`;
+        delCenterBtn.classList.add('hidden');
+        delCenterBtn.classList.remove('flex');
       }
     }
 
@@ -804,7 +806,7 @@
           useCORS: true,
           backgroundColor: '#0c1220',
           onclone: (clonedDoc) => {
-            clonedDoc.querySelectorAll('.add-sub-btn, .empty-logo').forEach(el => el.remove());
+            clonedDoc.querySelectorAll('.add-sub-btn, .empty-logo, .del-logo-btn').forEach(el => el.remove());
             clonedDoc.querySelectorAll('.name-pill-text').forEach(el => {
               el.style.position = 'relative';
               el.style.top = '-2.5px';
